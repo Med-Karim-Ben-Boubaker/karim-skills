@@ -36,7 +36,7 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 ## Facts are yours, decisions are theirs
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (the codebase, data, docs, a CLI), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (the codebase, data, docs, a CLI), dispatch a subagent with a fresh context window to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
 ## Record what settles
 

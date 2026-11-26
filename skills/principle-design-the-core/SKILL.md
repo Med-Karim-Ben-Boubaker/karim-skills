@@ -28,7 +28,7 @@ Encode each rule once, in the data, so the compiler or the structure enforces it
 - **Thin edges.** Adapters translate between the outside world and core types, and stay too simple to need much testing (**Humble Object**). A **service layer** orchestrates a use case: load, call the core, save.
 - **Parse once, where input enters.** Turn every external input (HTTP body, CLI arguments, environment, files, database rows, model output) into a domain type that proves the check happened, then trust it inside. Handle and translate errors at the edge.
 - **Domain types cross the surface.** ORM rows, HTTP payloads and SDK types stay inside their adapter.
-- **A boundary pays rent.** Add a port (an interface) only where something really varies: production and a test fake, or two real implementations. **Dependency injection** is passing arguments; a container is optional.
+- **A port pays rent.** Add a port (an interface) only where something really varies: production and a test fake, or two real implementations. **Dependency injection** is passing arguments; a container is optional.
 
 ## Example
 

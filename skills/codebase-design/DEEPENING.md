@@ -12,7 +12,7 @@ Pure computation, in-memory state, no I/O. Always deepenable: merge the modules 
 
 ### 2. Local-substitutable
 
-Dependencies that have local test stand-ins (PGLite for Postgres, in-memory filesystem). Deepenable if the stand-in exists. The deepened module is tested with the stand-in running in the test suite. The seam is internal; no port at the module's external interface.
+Dependencies that have local test stand-ins (an in-process database such as PGLite, an in-memory filesystem). Deepenable if the stand-in exists. A stand-in that runs in memory within `tdd`'s FIRST limits serves the unit tests; one that needs a real engine or a container is a marked integration test, and the unit tests use an in-memory fake instead (`tdd`'s mocking.md). Either way the seam is internal: the stand-in is swapped in there, and the module's external interface gains nothing.
 
 ### 3. Remote but owned (Ports & Adapters)
 
@@ -27,7 +27,7 @@ Third-party services (Stripe, Twilio, etc.) you don't control. The deepened modu
 ## Seam discipline
 
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a port unless at least two adapters are justified (typically production + test). A single-adapter seam is just indirection.
-- **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, used by its own tests) as well as the external seam at its interface. Don't expose internal seams through the interface just because tests use them.
+- **Internal seams vs external seams.** A deep module can have internal seams (private to its implementation, where its tests swap in a stand-in) as well as the external seam at its interface. Don't expose internal seams through the interface just because tests use them.
 
 ## Testing strategy: replace, don't layer
 

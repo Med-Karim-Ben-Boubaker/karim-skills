@@ -1,6 +1,6 @@
 # Fault checklist
 
-Walk the list for each data system the change touches, and **Any stage** for every change with workers, leases or external services. Every item that applies becomes a test case, or a line in the spec's **Limits and Failure Modes**; every item that doesn't apply is marked so, with the reason.
+Walk the sections for the data systems the change touches, and **Any stage** for a change with workers, leases or external services; skip the other sections. An item the change can really meet becomes a test case, or a line in the spec's **Limits and Failure Modes**. The list prompts **error guessing**: an item the change cannot meet needs no mention.
 
 **Any stage with workers, leases or external services**
 - Concurrency × per-worker cost fits every resource cap (memory, open files, connections).

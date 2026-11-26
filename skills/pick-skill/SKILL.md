@@ -23,8 +23,8 @@ The route most work travels. You have an idea and want it built.
    - **`/hand-off`** back what you learned, and reference it from the original idea thread.
 3. **Branch: is this a multi-session build?**
    - **Yes** → **`/write-spec`** (turn the thread into a spec), then **`/write-issue`** to split it into tracer-bullet child tickets, each declaring its **blocking edges**. Then work the tickets one of two ways:
-     - **`/implement`** per ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
-     - **`/implement-spec`** for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer workers across the ready **frontier** in parallel, and lands each child straight on the default branch, or on one **feature branch** when the spec says its children are correct only together. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
+     - **`/implement`** on each child ticket, **`/clear`ing context between each one**. On a local tracker that's one file per ticket under `.scratch/<feature>/issues/`, worked blockers-first by hand; on a real tracker the edges become native blocking links, so any ticket whose blockers are done can be grabbed. Each ticket is self-contained, so the last one's context is disposable.
+     - **`/implement`** on the spec, for the whole spec in one run. It reads the tickets as a **task graph**, runs implementer workers across the ready **frontier** in parallel, and merges each child into the spec's **feature branch** without waiting for you. You approve one merge: the feature branch into the default branch. Reach for it when you'd rather orchestrate the build than drive each ticket yourself.
    - **No** → **`/write-issue`** one ticket, then **`/implement`** it right here, in the same context window. `/implement` always starts from a ticket and always builds in a worktree of its own.
 
    Either way, each ticket moves through the same **ticket states** (Ready → Claimed → Building ⇄ Reviewing → Proving → Waiting → Merged → Done): built by driving **`/tdd`** (one red-green slice at a time), attacked with **`/break-change`** (a QA pass that tries to make the work fail and keeps every break as a failing test), reviewed with **`/remove-comments`** (delete comments and fix the code they covered for) and **`/review-code`** (Standards and Spec), then proven with **`/prove-change`**, which runs the software as it is meant to run and captures the output or a screenshot for each acceptance criterion. Reach for **`/tdd`** on its own to build a concrete behaviour test-first, **`/review-code`** on its own to review a branch or PR against a fixed point, and **`/prove-change`** on its own to see any change work.
@@ -39,7 +39,7 @@ The route most work travels. You have an idea and want it built.
 
 Keep steps 1–3 in **one unbroken context window** (don't compact or clear until the child tickets are filed) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket. Run `/run-retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
 
-The limit on this is the **smart zone**: the window (~150k tokens on state-of-the-art models) within which the model still reasons sharply. If a session approaches it before the tickets are filed, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
+The limit on this is the **smart zone**: the part of the context window within which the model still reasons sharply. If a session approaches it before the tickets are filed, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
 
 ## On-ramps
 
@@ -85,7 +85,7 @@ Off the main flow entirely.
 
 ## Principles and rules
 
-You don't call the principles in the normal flow. `rules/engineering-defaults.md` keeps their core in every session, `/implement` and `/implement-spec` load the full principles before building, and `/review-code` checks the diff against them. Call one by name (`/principle-keep-it-simple`, `/principle-let-models-judge`…) to apply it to a plan or a design discussion; `skills/README.md` lists them all.
+You don't call the principles in the normal flow. `rules/engineering-defaults.md` keeps their core in every session, `/implement` loads the full principles before building, and `/review-code` checks the diff against them. Call one by name (`/principle-keep-it-simple`, `/principle-let-models-judge`…) to apply it to a plan or a design discussion; `skills/README.md` lists them all.
 
 ## Precondition
 

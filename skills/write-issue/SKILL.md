@@ -71,4 +71,4 @@ Change the stage label in the same step as the text, so the two always agree.
 
 ## Split into children
 
-When a `ready` issue is too big for one change, keep it as the **parent** and split the work into child tickets as [SPLIT.md](SPLIT.md) says: native children of the parent (GitHub sub-issues, GitLab child tasks, files in the feature's `issues/` folder) with blocking links between them, never loose issues. Each child gets the parent's kind and `ready`. The parent stays open until its last child closes. `/implement-spec` then works the open, unblocked children in parallel.
+When a `ready` issue is too big for one change, keep it as the **parent** and split the work into child tickets as [SPLIT.md](SPLIT.md) says: native children of the parent (GitHub sub-issues, GitLab child tasks, files in the feature's `issues/` folder) with blocking links between them, never loose issues. Each child gets the parent's kind and `ready`. The parent stays open until its last child closes. `/implement` on the parent then works the open, unblocked children in parallel.

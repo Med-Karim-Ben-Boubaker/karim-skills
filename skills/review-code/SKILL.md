@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: "Reviews the changes since a fixed point (commit, branch, tag, merge-base) in two parallel sub-agents: Standards (coding standards and principle checks) and Spec (what the issue asked for). Use when reviewing a branch, a PR or work in progress, or asked to 'review since X'."
+description: "Reviews the changes since a fixed point (commit, branch, tag, merge-base) in two parallel subagents: Standards (coding standards and principle checks) and Spec (what the issue asked for). Use when reviewing a branch, a PR or work in progress, or asked to 'review since X'."
 ---
 
 Two-axis review of the change between `HEAD` and a fixed point the user supplies:
@@ -8,7 +8,7 @@ Two-axis review of the change between `HEAD` and a fixed point the user supplies
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+Both run as **parallel subagents** so they don't pollute each other's context, then this skill aggregates their findings. Start every subagent with a fresh context window.
 
 The issue tracker should have been provided to you (`### Issue tracker` in `AGENTS.md` or `CLAUDE.md`). If not, tell the user to run `/set-up-repo`.
 
@@ -20,7 +20,7 @@ Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main
 
 Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel subagents.
 
 ### 2. Identify the spec source
 
@@ -29,7 +29,7 @@ Look for the originating spec, in this order:
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent skips and report "no spec available".
+4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** subagent skips and report "no spec available".
 
 ### 3. Identify the standards sources
 
@@ -43,7 +43,7 @@ On top of whatever the repo documents, the Standards axis always carries the **b
 Each check reads *signal* → *fix*; match it against the diff. The skill named in each heading holds the reasoning; where a fix names a pattern, the `design-patterns` skill says which one the code has earned and its simplest form.
 
 **Keep it simple** (`principle-keep-it-simple`)
-- **Unrequested**: code, options, files or tests the request didn't ask for. → cut, or list under "Noticed, not done".
+- **Unrequested**: code, options, files or tests the request didn't ask for. Tests of a limit, bad input or fault the spec or brief names are requested. → cut, or list under "Noticed, not done".
 - **Speculative Generality**: an abstraction, parameter, hook or interface with one user. → inline it until a real need shows.
 - **Shotgun Surgery / Divergent Change**: one change edits many files, or one module changes for unrelated reasons. → put what changes together in one place.
 - **Second path**: a shim, alias, flag or old code path kept for callers we control. → migrate the callers, delete the old path.
@@ -96,23 +96,23 @@ Each check reads *signal* → *fix*; match it against the diff. The skill named 
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method.
 - **Refused Bequest**: a subclass that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn the two sub-agents in parallel
+### 4. Spawn the two subagents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+Issue both subagent calls together, in the foreground, and aggregate the reports they return.
 
-**Standards sub-agent prompt** should include:
+**Standards subagent prompt** should include:
 
 - The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The list of standards-source files you found in step 3, **plus the baseline from step 3** pasted in full (the subagent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline check that fires: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline checks are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
-**Spec sub-agent prompt** should include:
+**Spec subagent prompt** should include:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If the spec is missing, skip the Spec subagent and note this in the final report.
 
 ### 5. Aggregate
 

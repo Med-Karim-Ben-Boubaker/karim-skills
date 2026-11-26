@@ -38,7 +38,7 @@ A test that needs the real thing (a database, the network, a browser) is an inte
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A **seam** is the place you test at: the public interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
 **Test only at agreed seams.** Before writing any test, write down the seams under test. Take them from the spec or the ticket, or from the test policy the repo defines (`### Checks` in `AGENTS.md` or `CLAUDE.md`, and `CODING_STANDARDS.md`); ask the user only when none of these names them. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
@@ -72,4 +72,4 @@ Many small tests at the base, fewer as scope grows: the **test pyramid** (Cohn).
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Run the narrowest test, and read its time.** Each cycle runs the one test you are working on; when the command takes more than a few seconds, find out why before the next cycle ([first.md](first.md)). What runs after the loop is under **Which checks to run** in `principle-take-small-verified-steps`.
-- **Refactoring stays outside the loop.** A preparatory refactor comes before it, in its own commit; cleanup comes after it, from the `review-code` findings.
+- **Refactoring stays outside the loop.** A preparatory refactor comes before it, in its own commit; cleanup comes after it, from the `review-code` findings. This is the *refactor* of red-green-refactor, moved out of the cycle so refactoring commits and behaviour commits stay separate (`principle-take-small-verified-steps`).

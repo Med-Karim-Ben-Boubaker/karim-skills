@@ -1,6 +1,6 @@
 ---
 name: remove-comments
-description: "Deletes the comments in a diff with a fresh subagent, keeping only license headers, outside constraints and public API docstrings, then fixes the code each deleted comment was propping up. Use before review, when implement or implement-spec finish their build, or when review-code flags comments."
+description: "Deletes the comments in a diff with a fresh subagent, keeping only license headers, outside constraints and public API docstrings, then fixes the code each deleted comment was propping up. Use before review, when implement finishes its build, or when review-code flags comments."
 ---
 
 # Remove Comments
@@ -11,9 +11,11 @@ The code says what it does; a comment that has to explain our own code marks a n
 
 The files or diff the caller passes. Otherwise the current diff against the default branch, working tree included.
 
+A repo standard that requires a comment or docstring (a documented rule, or a lint that fails without it) wins: name it to the reviewer as a comment to keep.
+
 ## Steps
 
-1. **Spawn the reviewer.** Start one subagent with a fresh context. Its prompt is [references/comment-reviewer.md](references/comment-reviewer.md) verbatim, then the scope. It deletes comments and reports; it never changes application code.
+1. **Spawn the reviewer.** Start one subagent with a fresh context. Its prompt is [references/comment-reviewer.md](references/comment-reviewer.md) verbatim, then the scope and any comment the repo's standard requires. It deletes comments and reports; it never changes application code.
 2. **Judge its report and diff.** Reject:
    - edits to application code, or to files outside the scope;
    - deletions of a comment the keep-list protects;

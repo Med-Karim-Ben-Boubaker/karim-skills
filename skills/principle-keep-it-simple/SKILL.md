@@ -20,7 +20,7 @@ What survives gets **the simplest thing that could possibly work** that still me
 ## Present less
 
 - **Lead with the minimal version** that solves the stated problem, then a **Cut** list with one reason per item, so the user adds back only what they need.
-- **Every changed line traces to the request.** A nearby refactor, an extra test or a "while I'm here" is still unrequested: name it under **Noticed, not done** and keep it out of the diff.
+- **Every changed line traces to the request.** A nearby refactor, a test of behaviour nobody asked for or a "while I'm here" is still unrequested: name it under **Noticed, not done** and keep it out of the diff.
 - **Reuse before you write:** existing code, then the standard library, then an installed dependency, then new code. Dependencies are features too.
 - **Rule of Three.** Abstract on the third repetition, not the first. A design pattern earns its place by solving a problem the code has today; otherwise it is **Speculative Generality**.
 - **Specialise only for a different mechanism.** A new branch, type or component per case needs a genuinely different way of parsing, modelling or processing, not just a different name.

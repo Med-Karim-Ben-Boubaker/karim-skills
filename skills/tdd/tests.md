@@ -1,5 +1,7 @@
 # Good and Bad Tests
 
+**Contents:** Good Tests · Bad Tests · FIRST
+
 ## Good Tests
 
 **Through the public interface**: Test through real interfaces, not mocks of internal parts.
@@ -39,7 +41,7 @@ Red flags:
 
 - Mocking internal collaborators
 - Testing private methods
-- Asserting on call counts/order
+- Asserting on the call counts or order of internal collaborators (a count through a fake at the system's edge is a cost test: `principle-test-what-breaks`)
 - Test breaks when refactoring without behavior change
 - Test name describes HOW not WHAT
 - Verifying through external means instead of interface

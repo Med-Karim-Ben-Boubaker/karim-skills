@@ -1,6 +1,6 @@
 {
   "name": "karim-skills",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Engineering and productivity skills, plus my principles.",
   "author": {
     "name": "Med-Karim-Ben-Boubaker"
@@ -16,7 +16,6 @@
     "./skills/write-issue",
     "./skills/plan-large-work",
     "./skills/implement",
-    "./skills/implement-spec",
     "./skills/prototype",
     "./skills/research",
     "./skills/model-domain",

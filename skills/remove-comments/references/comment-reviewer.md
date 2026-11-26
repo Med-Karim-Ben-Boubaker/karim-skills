@@ -9,7 +9,7 @@ Delete every comment, docstring and commented-out block in the scope, except the
 - **Behaviour forced by something we can't change**: a vendor, platform, protocol or third-party bug. Keep it short, and keep its issue or RFC link.
 - **Tool directives**: shebangs, encoding lines, build tags, `prettier-ignore`, and lint or type suppressions whose rule is only about style.
 
-That list is the only reason to keep a comment. When you are not sure a comment fits it, delete it.
+That list, plus any comment the caller says the repo's standard requires, is the only reason to keep a comment. When you are not sure a comment fits it, delete it.
 
 **A comment that explains our own code** (why a branch exists, what a variable really holds, a workaround for our own bug) is deleted, and you mark the symbol it explained `MUST FIX`, naming the change that would make the code obvious without it: a rename, an extracted function, a type, a reshape.
 

@@ -41,7 +41,7 @@ Lead each section with the recommended answer so the user can accept it in a wor
 
 **Section A: Issue tracker.**
 
-> Explainer: The "issue tracker" is where issues live for this repo. Skills like `write-issue`, `write-spec` and `implement-spec` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
+> Explainer: The "issue tracker" is where issues live for this repo. Skills like `write-issue`, `write-spec` and `implement` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
 For a **new** repo, default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
 
@@ -141,7 +141,7 @@ Every issue gets one kind and one stage; `/write-issue` says how to choose them 
 | Typecheck | `<command>` | While working, on changed files |
 | Lint | `<command>` | While working, on changed files |
 | One test | `<command> <path>::<name>` | Every red → green cycle |
-| Full suite | `<command>` (takes about <time>) | Once, locally, with lint and typecheck, before a merge request into the default branch is opened; open it only when they pass |
+| Full suite | `<command>` (takes about <time>) | Once, locally, with lint and typecheck, before a merge request into the default branch is marked ready; mark it ready only when they pass |
 | E2E tests | `<command>` | Once, before a merge request into the default branch is ready |
 | Scale test | `<command>` | Before the first real run of a new stage, and before a release that changes its limits |
 | Smoke test | `<command>` | After each deploy |

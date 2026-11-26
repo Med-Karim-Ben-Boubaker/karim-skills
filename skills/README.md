@@ -13,8 +13,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[pick-skill](./pick-skill/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
 - **[set-up-repo](./set-up-repo/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, issue labels, checks and test policy, domain doc layout, run recipe and sandbox). Run once per repo.
 - **[write-spec](./write-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
-- **[implement](./implement/SKILL.md)**: Build one ticket in its own worktree, through the ticket states: `/tdd`, `/break-change`, `/review-code`, `/prove-change`, then a merge request that waits for your approval.
-- **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec, each child ticket in its own worker and worktree, straight to the default branch or through one feature branch.
+- **[implement](./implement/SKILL.md)**: Build a ticket in its own worktree, through the ticket states: `/tdd`, `/break-change`, `/review-code`, `/prove-change`, then a merge request that waits for your approval. Given a spec, it makes a feature branch, builds each child ticket in its own worker and auto-merges it there; you approve one merge into the default branch.
 - **[write-walkthrough](./write-walkthrough/SKILL.md)**: Guide you through running the software yourself to see a fix or a new feature working: a few numbered steps in the chat, each a command to copy or a click to make, with what you should see.
 - **[plan-large-work](./plan-large-work/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[diagram-code](./diagram-code/SKILL.md)**: Turn code into technical diagrams (architecture, data flow, sequence, state, ER, and more) as a self-contained HTML page in Eraser's style, every box linked back to its source line.
@@ -30,7 +29,7 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time, running the narrowest test each cycle, with FIRST tests (fast, isolated, repeatable, self-validating, timely).
 - **[break-change](./break-change/SKILL.md)**: QA pass that tries to make finished work fail: worst-case, generated and oversized input and injected faults at each agreed seam, every break kept as a failing test. Runs before review.
 - **[model-domain](./model-domain/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.
-- **[review-code](./review-code/SKILL.md)**: Two-axis review of the change since a fixed point: **Standards** (the repo's coding standards, plus a baseline of checks drawn from the principles) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents.
+- **[review-code](./review-code/SKILL.md)**: Two-axis review of the change since a fixed point: **Standards** (the repo's coding standards, plus a baseline of checks drawn from the principles) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel subagents.
 - **[prove-change](./prove-change/SKILL.md)**: Prove a change works by running the software as it is meant to run, locally or on a dev environment, and capturing the output or a screenshot for each acceptance criterion: Proven, Failed or Unproven.
 - **[remove-comments](./remove-comments/SKILL.md)**: Delete the comments in a diff, keeping only license headers, public API docstrings, outside constraints and tool directives, and fix the code each comment was covering for. Runs before review.
 - **[write-pr](./write-pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, the proof of each acceptance criterion, and a merge-danger call (one-way or two-way door, plus blast radius).
@@ -59,7 +58,7 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 ## Principles
 
-Rules of judgement the agent applies while it works, one question each. The core of each is always loaded through [`rules/engineering-defaults.md`](../rules/engineering-defaults.md); `/implement` and `/implement-spec` load the full principles before building, and `/review-code` checks a diff against them. You can also run one by name (`/principle-keep-it-simple`).
+Rules of judgement the agent applies while it works, one question each. The core of each is always loaded through [`rules/engineering-defaults.md`](../rules/engineering-defaults.md); `/implement` loads the full principles before building, and `/review-code` checks a diff against them. You can also run one by name (`/principle-keep-it-simple`).
 
 | Principle | The question it answers |
 |---|---|

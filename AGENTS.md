@@ -2,7 +2,7 @@
 
 ## Skill naming
 
-Skills are functions written in English: the user and other skills call them by name. Name each one like a function, verb first, in the imperative: `<verb>-<object>`, so the call reads as an instruction (`implement-spec`, `write-issue`, `review-code`).
+Skills are functions written in English: the user and other skills call them by name. Name each one like a function, verb first, in the imperative: `<verb>-<object>`, so the call reads as an instruction (`write-spec`, `write-issue`, `review-code`).
 
 - Principles keep the `principle-` prefix, then an imperative: `principle-keep-it-simple`, `principle-fix-root-causes`.
 - A noun name is kept only for a term of art clearer than any verb phrase (`tdd`), a reference skill that other skills load but nothing calls (`codebase-design`), or a name the user chose to keep (`wait-what`).

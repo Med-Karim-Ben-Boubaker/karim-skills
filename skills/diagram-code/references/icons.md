@@ -4,6 +4,8 @@ Tabler Icons (MIT, tabler.io/icons), stroked, `currentColor`. Copy the `<svg>` i
 
 Pick an icon only when it tells the reader *what kind* of thing a box is faster than its label would. Use one icon per kind across a page, so "database" always looks the same. For a kind not listed, take its glyph from tabler.io/icons and keep the same attributes.
 
+**Contents:** Compute · People · Network · Data · Kubernetes · Action · DevOps
+
 ## Compute
 
 ### laptop

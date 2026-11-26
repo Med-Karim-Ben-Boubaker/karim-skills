@@ -2,6 +2,8 @@
 
 Markup for every component in `assets/template.html`. The template's CSS styles these classes; the page never adds its own colours, fonts, shadows, or radii. Colour comes only from `data-color`.
 
+**Contents:** Coordinate model · Figure · Markers · Node · Icon node · Group · Edge · Edge label · Entity (ER) and class (UML) · Sequence parts · State parts · Legend
+
 ## Coordinate model
 
 A diagram is a **canvas**: a fixed-size box where HTML components sit at absolute pixel positions, with one SVG layer underneath for the lines. Both share one coordinate system (the SVG has no `viewBox`, so its units are CSS pixels and it can never stretch), so a box at `left:120px; top:80px; width:160px; height:56px` has its right-edge midpoint at `(280, 108)`, and that is where its edge starts.

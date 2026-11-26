@@ -23,7 +23,7 @@ For the reproduce, hypothesise and instrument loop that finds a hard cause, use 
 
 ## Fail loud
 
-A failure surfaces as an error, with its context, and reaches the caller. Every step returns its real result or raises: never a default, placeholder or made-up value, a simpler stand-in algorithm, or a success status. Catch only a specific error you can truly recover from, and recover by doing the real work. A degraded result exists only when the user chose it: it comes from a real source (a cached copy with its age) and every caller can see it is degraded.
+A failure surfaces as an error, with its context, and reaches the caller. Every step returns its real result or raises: never a default, placeholder or made-up value, a simpler stand-in algorithm, or a success status. Catch only a specific error you can truly recover from, and recover by doing the real work. A degraded result exists only when the user chose it: it comes from a real source (a cached copy with its age) and every caller can see it is degraded. The same holds for a run that continues past a bad item: the spec states that outcome (refuse, quarantine with its reason, mark the gap), and the item stays visible as failed (`principle-test-what-breaks`).
 
 ## Close the gap
 

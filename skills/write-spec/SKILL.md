@@ -4,7 +4,7 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec. Synthesize what you already know instead of interviewing the user; the one question allowed is about test seams, when the repo defines none (step 2).
 
 The issue tracker (`docs/agents/issue-tracker.md`) and the repo's issue labels (`### Issue labels` in `AGENTS.md` or `CLAUDE.md`) should have been provided to you. If not, tell the user to run `/set-up-repo`.
 
@@ -12,7 +12,7 @@ The issue tracker (`docs/agents/issue-tracker.md`) and the repo's issue labels (
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Sketch out the seams at which you're going to test the feature. Use the test policy the repo already defines (`### Checks` in `AGENTS.md` or `CLAUDE.md`, and `CODING_STANDARDS.md`): its seams, fakes and fixtures. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one. Ask the user about seams only when the repo defines none.
+2. Sketch out the seams at which you're going to test the feature. Use the test policy the repo already defines (`### Checks` in `AGENTS.md` or `CLAUDE.md`, and `CODING_STANDARDS.md`): its seams, fakes and fixtures. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one. A high seam is not a large test: prefer the highest seam that still runs in memory, and leave real I/O to a few marked integration tests (`tdd`'s pyramid). Ask the user about seams only when the repo defines none.
 
    Code tests never call a model. Plan an eval only when the spec changes a prompt, model, model setting or tool, and say so in **Testing Decisions** (`principle-let-models-judge`).
 
@@ -54,7 +54,6 @@ A list of implementation decisions that were made. This can include:
 - Schema changes
 - API contracts
 - Specific interactions
-- The path to the default branch: each ticket on its own (the default), or one feature branch because the tickets are correct only together, and why
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
