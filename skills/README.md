@@ -46,6 +46,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[hand-off](./hand-off/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
 - **[write-questionnaire](./write-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can (filled in async, or together over a meeting).
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
+- **[deepen-task](./deepen-task/SKILL.md)**: Do a task the way the best professional in its field would: name their raw material, instruments and outside judge, rewrite the task to ask for them, then carry it out until the judge has run.
 
 ### Model-invoked
 

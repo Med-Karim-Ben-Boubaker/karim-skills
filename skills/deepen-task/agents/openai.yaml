@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deepen Task"
+  short_description: "Do it the way the best professional in the field would"
+policy:
+  allow_implicit_invocation: false
