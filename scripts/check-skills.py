@@ -8,8 +8,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
 MODEL_DESCRIPTION_MAX = 60
-USER_DESCRIPTION_MAX = 45
-MODEL_DESCRIPTION_TOTAL_MAX = 1200
+MODEL_DESCRIPTION_TOTAL_MAX = 1800
 REFERENCE = re.compile(r'Skill tool with [`"]([a-z0-9:-]+)[`"]|\b(principle-[a-z0-9-]+)\b')
 LINK = re.compile(r"\]\(((?!https?:|#|mailto:)[^)\s]+)\)")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
@@ -44,16 +43,18 @@ def main():
             errors.append(f"skills/{name}/SKILL.md: name is {field(block, 'name')!r}, folder is {name!r}")
         description = field(block, "description") or ""
         words = len(description.split())
-        user_only = field(block, "disable-model-invocation") == "true"
-        limit = USER_DESCRIPTION_MAX if user_only else MODEL_DESCRIPTION_MAX
+        if field(block, "disable-model-invocation") is not None:
+            errors.append(f"skills/{name}/SKILL.md: disable-model-invocation blocks agents and workers from loading it")
+        codex = os.path.join(SKILLS, name, "agents", "openai.yaml")
+        if os.path.isfile(codex) and "allow_implicit_invocation: false" in open(codex).read():
+            errors.append(f"skills/{name}/agents/openai.yaml: allow_implicit_invocation: false blocks agents and workers from loading it")
         if not description:
             errors.append(f"skills/{name}/SKILL.md: no description")
-        elif words > limit:
-            errors.append(f"skills/{name}/SKILL.md: description has {words} words, budget {limit}")
-        if not user_only:
-            total_model_words += words
+        elif words > MODEL_DESCRIPTION_MAX:
+            errors.append(f"skills/{name}/SKILL.md: description has {words} words, budget {MODEL_DESCRIPTION_MAX}")
+        total_model_words += words
     if total_model_words > MODEL_DESCRIPTION_TOTAL_MAX:
-        errors.append(f"model-invoked descriptions total {total_model_words} words, budget {MODEL_DESCRIPTION_TOTAL_MAX}")
+        errors.append(f"descriptions total {total_model_words} words, budget {MODEL_DESCRIPTION_TOTAL_MAX}")
 
     manifest = json.load(open(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
     listed = {entry.rstrip("/").split("/")[-1] for entry in manifest.get("skills", [])}
@@ -87,7 +88,7 @@ def main():
 
     for error in errors:
         print(f"error: {error}")
-    print(f"{len(names)} skills, {total_model_words} model-invoked description words, {len(errors)} errors")
+    print(f"{len(names)} skills, {total_model_words} description words, {len(errors)} errors")
     return 1 if errors else 0
 
 

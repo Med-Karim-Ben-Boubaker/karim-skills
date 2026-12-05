@@ -1,7 +1,6 @@
 ---
 name: diagram-code
-description: "Turns code into technical diagrams a human reads instead of the code: architecture, dependency, data flow, sequence, state, ER, UML class, deployment, rendered as a self-contained HTML page in Eraser's visual style, where every box and arrow links back to its source line."
-disable-model-invocation: true
+description: "Turns code into technical diagrams (architecture, dependency, data flow, sequence, state, ER, UML class, deployment) as a self-contained HTML page in Eraser's style, every box and arrow linked to its source line. Use when the user or a calling skill asks to diagram or visualise code."
 ---
 
 # Diagram design

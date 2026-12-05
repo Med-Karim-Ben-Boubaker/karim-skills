@@ -1,7 +1,6 @@
 ---
 name: pick-skill
-description: Ask which skill or flow fits your situation. A router over the skills in this repo.
-disable-model-invocation: true
+description: "Routes to the skill or flow that fits the user's situation, across all the skills in this repo. Use when the user or an agent asks which skill to use, or what to run next."
 ---
 
 # Which Skill
@@ -29,7 +28,7 @@ The route most work travels. You have an idea and want it built.
 
    Either way, each ticket moves through the same **ticket states** (Ready → Claimed → Building ⇄ Reviewing → Proving → Waiting → Merged → Done): built by driving **`/tdd`** (one red-green slice at a time), attacked with **`/break-change`** (a QA pass that tries to make the work fail and keeps every break as a failing test), reviewed with **`/remove-comments`** (delete comments and fix the code they covered for) and **`/review-code`** (Standards and Spec), then proven with **`/prove-change`**, which runs the software as it is meant to run and captures the output or a screenshot for each acceptance criterion. Reach for **`/tdd`** on its own to build a concrete behaviour test-first, **`/review-code`** on its own to review a branch or PR against a fixed point, and **`/prove-change`** on its own to see any change work.
 
-   When the work goes up as a pull request, **`/write-pr`** shapes the body: the smallest visual that shows the change, the proof of each acceptance criterion, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
+   When the work goes up as a pull request, **`/write-pr`** shapes the body: the smallest visual that shows the change, the proof of each acceptance criterion, and a one-way or two-way door call. The agent reaches for it whenever it writes a PR.
 
    To run it yourself, **`/write-walkthrough`** gives you a few numbered steps in the chat: the command to copy or the click to make, and what you should see. It works for the finished work or any other change you name.
 
@@ -53,7 +52,7 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## Vocabulary underneath
 
-Two model-invoked references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
+Two references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
 
 - **`/model-domain`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill` drives to keep `GLOSSARY.md` a clean glossary.
 - **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` speaks it.

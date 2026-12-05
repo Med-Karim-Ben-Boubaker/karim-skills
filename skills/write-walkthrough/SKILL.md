@@ -1,7 +1,6 @@
 ---
 name: write-walkthrough
-description: "Guide you through running the software yourself to see a fix or a new feature working: a few numbered steps in the chat, each a command to copy or a click to make, with what you should see."
-disable-model-invocation: true
+description: "Guides the user through running the software themselves to see a fix or feature working: a few numbered steps in the chat, each a command to copy or a click to make, with what they should see. Use when the user or a calling skill asks for a walkthrough or manual test steps."
 ---
 
 # Walkthrough

@@ -1,7 +1,6 @@
 ---
 name: set-up-repo
-description: "Configure a repo for the engineering skills: issue tracker, labels and templates, checks and test policy, domain docs, and the run recipe and its sandbox. Run once before first use, or again to reorganise."
-disable-model-invocation: true
+description: "Configures a repo for the engineering skills: issue tracker, labels and templates, checks and test policy, domain docs, and the run recipe and its sandbox. Use when the user or a calling skill asks to set up or reorganise a repo for these skills."
 ---
 
 # Setup Repo

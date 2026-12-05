@@ -24,7 +24,7 @@ Skills are never nested in group folders, because Codex finds skills only one le
 | Productivity | Grilling, hand-off, writing for agents, codebase design, design patterns |
 | Principles (`principle-*`) | Six rules of judgement, one question each; their core is always on through `rules/engineering-defaults.md` |
 
-A skill is either model-invoked (the agent picks it when the task matches its description) or user-only: `disable-model-invocation: true` in `SKILL.md` for Claude Code, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Naming rules are in [`AGENTS.md`](AGENTS.md). Many skills are forked from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [`LICENSE-mattpocock`](LICENSE-mattpocock)); [`UPSTREAM.md`](UPSTREAM.md) maps their names.
+Every skill is model-invoked: the user, an agent, a worker or another skill can call it by name, and the agent can pick it when the task matches its description. No skill sets `disable-model-invocation` (Claude Code) or `policy.allow_implicit_invocation: false` (Codex), because either one stops workers from loading it ([ADR 0012](docs/adr/0012-every-skill-model-invoked.md)). Naming rules are in [`AGENTS.md`](AGENTS.md). Many skills are forked from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see [`LICENSE-mattpocock`](LICENSE-mattpocock)); [`UPSTREAM.md`](UPSTREAM.md) maps their names.
 
 ## Install
 

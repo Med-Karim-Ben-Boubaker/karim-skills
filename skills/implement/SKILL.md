@@ -1,7 +1,6 @@
 ---
 name: implement
-description: "Implement a ticket from the issue tracker: a standalone ticket on its own branch with a merge request you approve, or a spec on a feature branch whose child tickets workers build and auto-merge, with one merge into the default branch on your approval."
-disable-model-invocation: true
+description: "Implements a ticket from the issue tracker: a standalone ticket on its own branch with a merge request the user approves, or a spec on a feature branch whose child tickets workers build and auto-merge. Use when the user, a calling skill or a worker's brief asks to implement, build or work a named ticket or spec."
 ---
 
 Build the ticket the user names. **If it has child tickets, it is a spec: follow [SPEC.md](SPEC.md)**, which runs the states below for each child in a worker of its own. Otherwise build it here. The work moves through the **ticket states** below; at each step, know which state you are in, do what it says, and leave it when its exit holds. Say the state to the user as you enter it ("Building #123").

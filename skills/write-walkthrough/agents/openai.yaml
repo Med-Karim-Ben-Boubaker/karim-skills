@@ -1,5 +1,3 @@
 interface:
   display_name: "Write Walkthrough"
   short_description: "Steps to see a change work yourself"
-policy:
-  allow_implicit_invocation: false

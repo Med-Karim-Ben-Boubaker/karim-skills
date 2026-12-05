@@ -1,16 +1,16 @@
 # Skills
 
-Every skill sits directly under `skills/<name>/`, so Claude Code and Codex both find it. The groups below are for reading only.
+Every skill sits directly under `skills/<name>/`, so Claude Code and Codex both find it. Every skill is model-invoked, so agents and workers can load any of them ([ADR 0012](../docs/adr/0012-every-skill-model-invoked.md)). The groups below are for reading only.
 
 ## Engineering
 
 Skills I use daily for code work.
 
-### User-invoked
+### Workflows
 
-Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
+Called by name, by you, an agent, a worker or another skill.
 
-- **[pick-skill](./pick-skill/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
+- **[pick-skill](./pick-skill/SKILL.md)**: Ask which skill or flow fits your situation. A router over the skills in this repo.
 - **[set-up-repo](./set-up-repo/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, issue labels, checks and test policy, domain doc layout, run recipe and sandbox). Run once per repo.
 - **[write-spec](./write-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
 - **[implement](./implement/SKILL.md)**: Build a ticket in its own worktree, through the ticket states: `/tdd`, `/break-change`, `/review-code`, `/prove-change`, then a merge request that waits for your approval. Given a spec, it makes a feature branch, builds each child ticket in its own worker and auto-merges it there; you approve one merge into the default branch.
@@ -19,9 +19,9 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[diagram-code](./diagram-code/SKILL.md)**: Turn code into technical diagrams (architecture, data flow, sequence, state, ER, and more) as a self-contained HTML page in Eraser's style, every box linked back to its source line.
 - **[run-retro](./run-retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
-### Model-invoked
+### References and steps
 
-Model- or user-reachable (rich trigger phrasing so the model can reach for them).
+Called by name, or picked by the agent when the task matches.
 
 - **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: a single shareable HTML file for state/logic, or several toggleable UI variations.
 - **[diagnose-bug](./diagnose-bug/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
@@ -39,18 +39,18 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 General workflow tools, not code-specific.
 
-### User-invoked
+### Workflows
 
-Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
+Called by name, by you, an agent, a worker or another skill.
 
 - **[hand-off](./hand-off/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
 - **[write-questionnaire](./write-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can (filled in async, or together over a meeting).
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
 - **[deepen-task](./deepen-task/SKILL.md)**: Do a task the way the best professional in its field would: name their raw material, instruments and outside judge, rewrite the task to ask for them, then carry it out until the judge has run.
 
-### Model-invoked
+### References and steps
 
-Model- or user-reachable (rich trigger phrasing so the model can reach for them).
+Called by name, or picked by the agent when the task matches.
 
 - **[grill](./grill/SKILL.md)**: Interview the user in short rounds about a plan, decision or idea until every branch of the design tree is settled; reads the glossary and ADRs first and records what settles.
 - **[write-for-agents](./write-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

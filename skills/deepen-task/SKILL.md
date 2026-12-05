@@ -1,7 +1,6 @@
 ---
 name: deepen-task
-description: "Do a task the way the best professional in its field would: their raw material, their instruments, their outside judge."
-disable-model-invocation: true
+description: "Does a task the way the best professional in its field would: names their raw material, instruments and outside judge, rewrites the task to ask for them, and carries it out until the judge has run. Use when the user or a calling skill asks to deepen a task or do it like a professional."
 ---
 
 The user wants a **deeper** version of a task, not a bigger one: the same scope, done with the methods of the best professional in the field, pushed until even that professional could learn something from the result. Depth replaces vocabulary: sounding like a statistician is not depth; fitting the statistician's model is.

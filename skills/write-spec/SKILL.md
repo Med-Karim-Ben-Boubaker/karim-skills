@@ -1,7 +1,6 @@
 ---
 name: write-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
+description: "Turns the current conversation into a spec and publishes it to the project's issue tracker, synthesising what was already discussed, with no interview. Use when the user or a calling skill asks to write, file or publish a spec for the discussed work."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Synthesize what you already know instead of interviewing the user; the one question allowed is about test seams, when the repo defines none (step 2).
