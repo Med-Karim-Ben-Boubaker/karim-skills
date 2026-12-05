@@ -4,7 +4,7 @@ A spec is a parent issue whose children are the tickets that implement it (**Chi
 
 ## The feature branch
 
-Every spec gets one **feature branch**: `feature/<spec>-<slug>` from the default branch, in its own worktree at `../<repo>-<spec>`. Children branch from it and merge into it without waiting for the user, so the workers keep going. It merges once into the default branch, on the user's approval: that one merge request is where a person reviews the spec's work.
+Every spec gets one **feature branch**: `feature/<spec>-<slug>` from the default branch, in its own worktree, made as guard 2 in [SKILL.md](SKILL.md) says, with the spec as the issue. Children branch from it and merge into it without waiting for the user, so the workers keep going. It merges once into the default branch, on the user's approval: that one merge request is where a person reviews the spec's work.
 
 A feature branch is never nested, and the default branch is merged into it daily.
 

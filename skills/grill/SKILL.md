@@ -40,7 +40,7 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 ## Record what settles
 
-When a term settles, add it to `GLOSSARY.md`; when a decision settles that is hard to reverse, surprising without context and the result of a real trade-off, record it as an ADR. Call the Skill tool with "model-domain" for both.
+When a term settles, add it to `GLOSSARY.md`; when a decision settles that earns an ADR, record it. Call the Skill tool with "model-domain" for both: it holds the glossary format and the test a decision must pass to earn an ADR.
 
 ## Done
 
