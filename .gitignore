@@ -1,3 +1,4 @@
 resources/
 .playwright-mcp/
 
+__pycache__/
