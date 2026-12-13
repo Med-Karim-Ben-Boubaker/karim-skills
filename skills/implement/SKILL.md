@@ -37,11 +37,11 @@ Ready → Claimed → Building ⇄ Reviewing → Proving → Waiting → Merged 
 |---|---|---|
 | **Ready** | Fetch the ticket, state its title, read its `## Brief`, and pick its row above. A ticket with children is a spec: go to [SPEC.md](SPEC.md) | Guard 1 holds and the row is known |
 | **Claimed** | Assign the ticket to yourself. Create or enter the worktree from the row's base, on the row's branch. For a child of a spec whose feature branch does not exist yet, create `feature/<spec>-<slug>` from the default branch and push it first | Guard 2 holds and `git merge-base HEAD <base>` is the base's tip |
-| **Building** | Load the principles (below), then `tdd`: one red → green cycle at a time, one commit per verified step. After the first push, open a draft merge request into the row's target with only the `Closes #<issue>` line (`Refs #<issue>` into a feature branch) | Every criterion is built and the tests of what changed pass |
-| **Reviewing** | `break-change` in a fresh subagent on the diff since the base (it attacks the work without your assumptions; its tests are requested work: commit the ones that held, and take each break, with its red test, back to Building), then `remove-comments` on the work, then `review-code` against the base | Every break and finding is fixed or answered; a fix goes back to Building |
+| **Building** | Load the principles (below), then build by the ticket's kind (**Building by kind**, below), one commit per verified step. After the first push, open a draft merge request into the row's target with only the `Closes #<issue>` line (`Refs #<issue>` into a feature branch) | Every scenario and criterion is built and the tests of what changed pass |
+| **Reviewing** | Run what the work earns (**Hardening by signal**, below), each in a fresh subagent, so it meets the work without your assumptions | Every break and finding is fixed, answered, or raised as an open question; a fix goes back to Building |
 | **Proving** | Sync with the target (below), then `prove-change` on every criterion of the `## Brief` | Each criterion is Proven or Unproven with its reason; a Failed one goes back to Building |
 | **Waiting** | `write-pr` writes the body from the proofs; mark the merge request ready; watch it (below) | The user approves it. A child's merge into a feature branch needs no approval: it leaves once the merge request is ready and free of conflicts |
-| **Merged** | Merge through the tracker (below); close the ticket as **After the merge** in `docs/agents/issue-tracker.md` says, and the parent after its last child | The ticket is closed on the tracker |
+| **Merged** | Merge through the tracker (below); close the ticket as **After the merge** in `docs/agents/issue-tracker.md` says; a spec's parent closes when its feature branch merges ([SPEC.md](SPEC.md)) | The ticket is closed on the tracker |
 | **Done** | Delete the branch, local and remote. Remove the worktree if you created it, with the tool you created it with; one you were given stays for its owner (the `workers` rule). Report | `git worktree list` and `git branch` show nothing of yours |
 
 **Stopping early**, from any state: unassign the ticket and comment where it stands, so the next run can pick it up.
@@ -50,9 +50,29 @@ Ready → Claimed → Building ⇄ Reviewing → Proving → Waiting → Merged 
 
 ## Reference
 
+**Building by kind.** What the ticket does picks the row, whatever its label says: a prefactor filed under a feature spec builds as a chore. The brief is the fence: build what it names and nothing else. An idea beyond it goes in the report under **Noticed, not done**. A scenario its table lacks, such as a failure mode the spec names for this slice, is an open question (below), and the build carries on with the rows it has.
+
+| Kind | Build |
+|---|---|
+| `bug` | `tdd`'s loop: the failing test that reproduces the bug (the check its `## Diagnosis` names, at a seam that reaches it), then the fix where it first went wrong |
+| `feature` | One row of the brief's scenarios table at a time: build it until it works, then test it at the level its row names (`tdd`, **Testing a scenario**) |
+| `chore`, or any ticket that changes no behaviour (a prefactor, a migration batch) | The change itself; the tests that already cover the code are its check |
+
+A feature that changes behaviour and whose brief has no scenarios table gets one first, appended to the ticket as `write-issue`'s SCENARIOS.md says. When a person is driving this run, they approve it before you build; as a worker, build from it and list it under `## Open questions`.
+
+**Hardening by signal.** Each pass costs a subagent and a round of fixes, so a ticket gets the passes its change earns.
+
+| Pass | Runs when |
+|---|---|
+| `break-change` on the diff since the base | A feature whose table has a failure, edge or resilience row; a bug whose diagnosis names bad input, a limit or a dependency fault; any change that touches auth, money, secrets or personal data |
+| `remove-comments`, then `review-code` against the base, both axes | A ticket that stands alone |
+| `review-code` against the base, **Spec** axis alone | A child of a spec: it is the check that finds behaviour nobody asked for. `remove-comments` and the Standards axis run once on its feature branch ([SPEC.md](SPEC.md), **Integrating**); when the children were worked one by one, `/implement` on the spec after the last one runs it |
+
+`break-change`'s tests are requested work: commit the ones that held. A break whose outcome the spec or brief states goes back to Building with its red test. A break with no stated outcome is an **open question**: post it on the ticket with its test, keep that test out of the branch, and list it under `## Open questions` in the merge request body, where the user meets it before they approve. A review finding is fixed or answered as `review-code` says (**Acting on findings**), the answers in your report.
+
 **Principles.** Before the first change, call the Skill tool with `principle-keep-it-simple`, `principle-fix-root-causes`, `principle-test-what-breaks` and `principle-take-small-verified-steps`, plus what the work needs: `principle-design-the-core` for types, data and where code lives; `principle-design-for-operations` for jobs, pipelines, config and deployment; `principle-let-models-judge` whenever the work touches code that calls an LLM.
 
-**Checks**, as `principle-take-small-verified-steps` says, with the commands under `### Checks` in `AGENTS.md` or `CLAUDE.md`: the one test each red → green cycle; the tests of what changed, with typecheck and lint on changed files, once the work is synced; the checks its pipeline runs (the full suite, lint, typecheck), never evals, once, locally, before a merge request into the default branch is marked ready. Evals run only when the work changed a prompt, model, model setting or tool and the user asked for a measurement.
+**Checks**, as `principle-take-small-verified-steps` says, with the commands under `### Checks` in `AGENTS.md` or `CLAUDE.md`: the one test of the scenario or cycle you are on; the tests of what changed, with typecheck and lint on changed files, once the work is synced; the checks its pipeline runs (the full suite, lint, typecheck), never evals, once, locally, before a merge request into the default branch is marked ready. Evals run only when the work changed a prompt, model, model setting or tool and the user asked for a measurement.
 
 **Commits.** Follow `### Commits` in `AGENTS.md` or `CLAUDE.md`; without one, a short imperative title and a body that says why. Refactors and behaviour changes go in separate commits. Each commit says `Refs #<issue>`, never `Closes`. Hooks always run: when one rejects a commit, fix what it found.
 

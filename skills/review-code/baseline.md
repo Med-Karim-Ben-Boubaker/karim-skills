@@ -5,7 +5,7 @@ The checks the Standards axis carries on top of the repo's documented standards.
 Each check reads *signal* → *fix*; match it against the diff. The skill named in each heading holds the reasoning; where a fix names a pattern, the `design-patterns` skill says which one the code has earned and its simplest form.
 
 **Keep it simple** (`principle-keep-it-simple`)
-- **Unrequested**: code, options, files or tests the request didn't ask for. Tests of a limit, bad input or fault the spec or brief names are requested. → cut, or list under "Noticed, not done".
+- **Unrequested**: code, options, files or tests the request didn't ask for. Tests of a limit, bad input or fault the spec or brief names, and the tests a `break-change` pass kept, are requested. → cut, or list under "Noticed, not done".
 - **Speculative Generality**: an abstraction, parameter, hook or interface with one user. → inline it until a real need shows.
 - **Shotgun Surgery / Divergent Change**: one change edits many files, or one module changes for unrelated reasons. → put what changes together in one place.
 - **Second path**: a shim, alias, flag or old code path kept for callers we control. → migrate the callers, delete the old path.

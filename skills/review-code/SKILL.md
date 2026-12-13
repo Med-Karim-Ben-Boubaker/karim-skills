@@ -8,7 +8,7 @@ Two-axis review of the change between `HEAD` and a fixed point the user supplies
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both run as **parallel subagents** so they don't pollute each other's context, then this skill aggregates their findings. Start every subagent with a fresh context window.
+Both run as **parallel subagents** so they don't pollute each other's context, then this skill aggregates their findings. Start every subagent with a fresh context window. A caller may ask for one axis alone: `implement` asks for **Spec** on a child of a spec, whose feature branch gets both axes once.
 
 The issue tracker should have been provided to you (`### Issue tracker` in `AGENTS.md` or `CLAUDE.md`). If not, tell the user to run `/set-up-repo`.
 
@@ -56,7 +56,7 @@ Issue both subagent calls together, in the foreground, and aggregate the reports
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); a test of a limit, bad input or fault the spec names, or one a `break-change` pass kept, is asked for; (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec subagent and note this in the final report.
 
@@ -65,6 +65,10 @@ If the spec is missing, skip the Spec subagent and note this in the final report
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+
+## Acting on findings
+
+A reviewer asked for problems always finds some, and fixing every one grows the change: a new abstraction, an option, a test for a case that cannot happen. So a finding is fixed when it is a Spec finding, a hard violation of a documented standard, or a fix that leaves the code smaller or plainly correct. Any other judgement call is answered in one line of your report, with why it stays.
 
 ## Why two axes
 

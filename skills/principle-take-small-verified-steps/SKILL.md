@@ -18,7 +18,7 @@ The chance of a defect grows with the size of a change, and you know a behaviour
 
 | When | Run |
 |---|---|
-| Each red → green cycle | The one test you are working on |
+| Each scenario built, or each red → green cycle of a bug fix | The one test you are working on |
 | The work is done and synced with its target branch | The tests for the code it touched (its file, module or package), in random order where the runner supports it, plus typecheck and lint on changed files, once. After a later sync or fix, rerun only the tests that change touched |
 | Before a merge request into the default branch is marked ready | The checks its pipeline runs (the full suite, lint, typecheck), never evals, once, locally, and the e2e tests where the repo has them (`tdd`'s pyramid); mark it ready only when they pass |
 | A merge into a feature branch | Nothing more: no full suite, no e2e, no pipeline |

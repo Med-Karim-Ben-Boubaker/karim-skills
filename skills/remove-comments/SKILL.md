@@ -1,6 +1,6 @@
 ---
 name: remove-comments
-description: "Deletes the comments in a diff with a fresh subagent, keeping only license headers, outside constraints and public API docstrings, then fixes the code each deleted comment was propping up. Use before review, when implement finishes its build, or when review-code flags comments."
+description: "Deletes the comments in a diff with a fresh subagent, keeping only license headers, outside constraints and public API docstrings, then fixes the code each deleted comment was propping up. Use when implement's hardening calls for it, when review-code flags comments, or when asked."
 ---
 
 # Remove Comments

@@ -1,11 +1,11 @@
 ---
 name: tdd
-description: "Test-driven development in vertical slices: one failing test through a public interface, the minimum code to pass, repeat, with FIRST tests (fast, isolated, repeatable, self-validating, timely). Use when building features or fixing bugs test-first (red-green-refactor), writing or reviewing any test, or when tests are slow or flaky. For pacing multi-step work, use principle-take-small-verified-steps."
+description: "Reference for tests worth keeping: behaviour through public interfaces, FIRST (fast, isolated, repeatable, self-validating, timely), seams and the test pyramid; plus the red-green loop for bug fixes. Use when writing or reviewing any test, fixing a bug test-first, asked for TDD, or when tests are slow or flaky. For pacing multi-step work, use principle-take-small-verified-steps."
 ---
 
 # Test-Driven Development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+This skill is the reference for tests worth keeping, and the red → green loop for the work that earns it. The reference (what a good test is, FIRST, seams, the pyramid, the anti-patterns) binds every test, whenever it is written. **The loop** is for bug fixes and for work the user asks to build test-first; a feature is built one scenario at a time and tested once the scenario works (**Testing a scenario**).
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
@@ -25,9 +25,9 @@ Every test is **FIRST**. A slow or flaky test taxes every cycle that runs it, so
 | **Isolated** | Arranges its own state, acts once, asserts one logical outcome; no other test's state or output reaches it | It passes alone and in its module's run, in any order |
 | **Repeatable** | Fixes everything that varies: the clock, the random seed, the timezone, every remote answer | Every run, on any machine and offline, gives the same result |
 | **Self-validating** | Decides pass or fail itself, against an expected value from outside the code | It goes red when the behaviour breaks, with no person reading its output |
-| **Timely** | Is written just before the code that makes it pass | You saw it red first |
+| **Timely** | Is written while its behaviour is in front of you: just before a bug's fix, right after a feature's scenario works | You saw it red: before the fix, or by breaking the behaviour on purpose and restoring it |
 
-Some lists read the T as **Thorough**: at each agreed seam, cover what can really happen there, never every branch. Pick the cases in two passes:
+Some lists read the T as **Thorough**: at each agreed seam, cover what can really happen there, never every branch. A feature's cases are the rows of its ticket's scenarios table (`write-issue`'s SCENARIOS.md), each at the level its row names. Where there is no table, pick the cases in two passes:
 
 1. **Functional cases**: the input the seam expects and the output it should give, the user flow. Split the input space with **equivalence partitioning**; reach for a **decision table** when conditions combine, **state transition testing** for anything with states, and **pairwise testing** when combinations explode.
 2. **Robustness cases**: the input it could get anyway, and the faults around it: the **boundary values** of each limit, illegal input (wrong type, missing field, empty, too large), each dependency refusing or hanging, and **error guessing** from the bugs this code has had. Each asserts the outcome the spec states for it.
@@ -54,20 +54,28 @@ Many small tests at the base, fewer as scope grows: the **test pyramid** (Cohn).
 
 | Size | Uses | Runs |
 |---|---|---|
-| Unit | One process, memory only | Every red → green cycle |
+| Unit | One process, memory only | Each scenario built, and every red → green cycle |
 | Integration | This machine: a real database in a container, the file system, a local server | When a slice that touches that edge is done, and in the full suite |
 | E2E | Real services, a browser, the deployed app | Once, before the merge request into the default branch is ready |
 
 - Test each behaviour once, at the smallest size that reaches it. The same check repeated at every size is the **cupcake**; mostly large tests is the **ice cream cone**.
 - A larger test proves the **wiring**, not the features: the **walking skeleton** comes first, then unit tests fill it in (`principle-take-small-verified-steps`).
+- Before adding a larger test, say what it is for, and move it down a size when a smaller one reaches the same behaviour. An API tested as a product (the status code of each failure, auth, the error text) is a **service test**: unit size when its seam runs in memory, integration size otherwise.
 
 ## Anti-patterns
 
 - **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
 - **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
-- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
+- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one behaviour and its test, then the next, each a **tracer bullet** that responds to what the last one taught you. A scenarios table is not horizontal slicing: it lists behaviours, and no test exists until its behaviour or its bug is in front of you.
+- **Restated implementation**: a test of wiring, config or glue that has no logic of its own, written to show that testing happened. It gives no confidence and breaks on every refactor. Prefer no test over this one: the larger test that runs through the wiring covers it.
 
-## Rules of the loop
+## Testing a scenario
+
+For a feature: build the scenario until it works, then write its test in the same context, at the level its row names, and see it red once (**Timely**). One scenario, one test, one commit.
+
+## The loop
+
+For a bug fix, and for work the user asks to build test-first.
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.

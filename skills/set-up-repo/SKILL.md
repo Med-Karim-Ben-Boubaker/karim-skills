@@ -139,7 +139,7 @@ Every issue gets one kind and one stage; `/write-issue` says how to choose them 
 |---|---|---|
 | Typecheck | `<command>` | While working, on changed files |
 | Lint | `<command>` | While working, on changed files |
-| One test | `<command> <path>::<name>` | Every red → green cycle |
+| One test | `<command> <path>::<name>` | Each scenario built, and every red → green cycle of a bug fix |
 | Full suite | `<command>` (takes about <time>) | Once, locally, with lint and typecheck, before a merge request into the default branch is marked ready; mark it ready only when they pass |
 | E2E tests | `<command>` | Once, before a merge request into the default branch is ready |
 | Scale test | `<command>` | Before the first real run of a new stage, and before a release that changes its limits |

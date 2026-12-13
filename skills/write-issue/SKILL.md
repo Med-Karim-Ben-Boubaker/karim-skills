@@ -61,11 +61,11 @@ Each later stage **appends** sections to the description and never rewrites earl
 | `parked` | `## Parked`: why not now, and what would make it a priority |
 | `needs-input` | A **comment**, not the description: who it waits on, the stage to return to, what is settled so far, and specific questions. If it waits on someone other than the reporter, offer the user `/write-questionnaire` and link its file |
 | `ready`, bug | `## Diagnosis`: the root cause, where it first goes wrong, and the check that goes red without the fix. Then `## Brief` |
-| `ready`, feature | `## Plan`: the chosen approach, or a link to the spec. Then `## Brief` |
+| `ready`, feature | `## Plan`: the chosen approach, or a link to the spec. Then `## Brief`, with its scenarios table |
 | `ready`, chore | `## Brief` |
 | closed | A comment with the reason, then close it as `docs/agents/issue-tracker.md` says |
 
-`## Brief` is the contract the builder works from: the desired behaviour, acceptance criteria as checkboxes, and what is out of scope. Write each criterion as something a person can see by running the software (a screen, a command's output, the rows a run writes), so `/prove-change` can prove it. Describe behaviour and interfaces, not file paths, which go stale.
+`## Brief` is the contract the builder works from: the desired behaviour, the **scenarios** table of a feature ([SCENARIOS.md](SCENARIOS.md): each behaviour with its kind and test level, approved by the user before the issue is `ready`), acceptance criteria as checkboxes, and what is out of scope. Write each criterion as something a person can see by running the software (a screen, a command's output, the rows a run writes), so `/prove-change` can prove it. Describe behaviour and interfaces, not file paths, which go stale.
 
 Change the stage label in the same step as the text, so the two always agree.
 

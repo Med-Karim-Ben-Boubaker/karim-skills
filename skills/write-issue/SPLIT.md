@@ -31,7 +31,7 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 ## 3. Show the breakdown once
 
-Present the breakdown as a numbered list. For each ticket: **title**, **blocked by**, and **what it delivers** (the end-to-end behaviour it makes work). Ask one question: merge or split anything? Publish when the user agrees.
+Present the breakdown as a numbered list. For each ticket: **title**, **blocked by**, **what it delivers** (the end-to-end behaviour it makes work), and its **scenarios** table ([SCENARIOS.md](SCENARIOS.md)). Ask once: merge or split anything, and which scenarios are missing or unwanted? Publish when the user agrees: this is the approval the workers build from, so no worker stops to ask.
 
 ## 4. Publish as children of one parent
 
@@ -57,9 +57,9 @@ blocked-by: [the numbers of the tickets that gate this one, or empty]
 
 The end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
 
-Makes true: the spec's stories and scenarios this ticket delivers.
-
-Must survive: the spec's limits and failure modes this ticket touches, each with its stated outcome, or "none".
+| Scenario | Kind | Level |
+|---|---|---|
+| Given / When / Then, from the spec's stories and its limits and failure modes | happy, failure, edge or resilience | unit, integration or e2e |
 
 - [ ] Acceptance criterion 1, as something a person can see by running the software
 - [ ] Acceptance criterion 2
@@ -72,9 +72,9 @@ Must survive: the spec's limits and failure modes this ticket touches, each with
 
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
 
-Makes true: the spec's stories and scenarios this ticket delivers.
-
-Must survive: the spec's limits and failure modes this ticket touches, each with its stated outcome, or "none".
+| Scenario | Kind | Level |
+|---|---|---|
+| Given / When / Then, from the spec's stories and its limits and failure modes | happy, failure, edge or resilience | unit, integration or e2e |
 
 - [ ] Criterion 1, as something a person can see by running the software
 - [ ] Criterion 2
@@ -85,4 +85,4 @@ Must survive: the spec's limits and failure modes this ticket touches, each with
 
 </issue-template>
 
-In either form, avoid file paths and code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note that it came from a prototype.
+In either form, a ticket that changes no behaviour (a prefactor, a migration batch) leaves the scenarios table out, and avoid file paths and code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note that it came from a prototype.

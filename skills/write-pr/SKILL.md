@@ -37,6 +37,10 @@ Closes #<ticket>
 
 **3. <criterion>** Unproven: <why>
 
+## Open questions
+
+<only when there are any: each break with no stated outcome, each scenario the brief lacked, and a scenarios table a worker wrote itself, with the ticket comment that holds it>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -77,6 +81,10 @@ A person reads this section to see the change working: make the proof loud and t
 - **Anything on screen**: the screenshot, uploaded as **Upload a screenshot** in `docs/agents/issue-tracker.md` says.
 - **The entry is the proof**: at most one caption line under it. A criterion the Summary already shows reads "shown in the Summary".
 - **Unproven** stays in the list with its reason. A **Failed** proof blocks ready until the work is fixed and proven again.
+
+### Open questions
+
+What the user has to rule on before they approve, taken from `implement`'s Reviewing state: one line each, linking the ticket comment. A feature branch's merge request collects its children's. Leave the section out when there is none.
 
 ### Merge Danger
 

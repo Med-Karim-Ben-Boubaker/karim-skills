@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted, amended by ADR-0013
 ---
 
 # One testing principle across the lifecycle, and a QA pass that tries to break the work

@@ -10,6 +10,7 @@ Walk the sections for the data systems the change touches, and **Any stage** for
 - **Repeat flow**: the same input or request a second time gives the outcome the spec states (no duplicate, or a clear refusal).
 - **Multi-user flow**: two users or workers act on the same item at once, and one's action does not corrupt the other's.
 - One item's failure (a refusal, a corrupt record) stops that item, not the whole run, when the spec says the run continues.
+- A downstream rate limit holds when load moves onto it from elsewhere (a failover, a retry storm, a backfill), and a stub of that service carries its real limit.
 
 **Input documents and files**
 - The largest real file, and one just over every cap it meets.
@@ -50,6 +51,9 @@ Walk the sections for the data systems the change touches, and **Any stage** for
 - Every rule is enforced on the server, not only in the UI.
 - Injection attempts (SQL, script, path, prompt) are stored or refused intact, never executed.
 - Secrets and personal data stay out of logs, errors and traces.
+- An expired token and a token of the wrong role are refused, and a role that may only read cannot write.
+- One call returns a bounded number of records.
+- A privileged action (an admin's, a payment, a deletion) leaves an audit record of who did it and when.
 
 **Deploy**
 - A smoke test after the release reaches each entry point (CLI, web view, API), so a missing dependency or setting fails there and not in the first real run.

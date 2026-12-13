@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted, amended by ADR-0013
 ---
 
 # A spec always builds on a feature branch, and testing techniques apply by signal

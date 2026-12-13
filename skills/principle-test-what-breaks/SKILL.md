@@ -23,7 +23,7 @@ Written into the spec's **Limits and Failure Modes** (`write-spec`), before any 
 
 ## Build: test the limits, costs and faults
 
-Inside the `tdd` loop: its robustness cases test each bad input at its stated outcome. The envelope adds these.
+While building: the failure, edge and resilience rows of the ticket's scenarios table test each bad input and fault at its stated outcome (`tdd` says how to write each test). The table is the list of what gets tested; these say how a row about the envelope is built.
 
 - **Each limit is a named constant**, checked at the edge before the call, so a **boundary value analysis** test reaches it: just inside, at, and just over.
 - **Assert costs, not only results** (**resource budget test**): count calls, bytes held and open handles through a fake at the system's edge, and assert the count stays constant or linear as N grows. Never time a unit test.
@@ -31,7 +31,7 @@ Inside the `tdd` loop: its robustness cases test each bad input at its stated ou
 
 ## Break: attack the finished work
 
-The `break-change` pass, after building and before review. It hunts for what the spec did not name.
+The `break-change` pass, on finished work that earns it (`implement`, **Hardening by signal**). It hunts for what the spec did not name.
 
 - **Hostile mindset** (**fault-based testing**, **error guessing**): assume it breaks and find where, from the [fault checklist](fault-checklist.md), the envelope and this code's past bugs. Attack only agreed seams, with input or faults they can really meet.
 - **Worst-case fixture corpus** first: the worst real inputs the spec named. For a real input too large to keep, test the rule it trips with a synthetic input built at the boundary. Add **property-based testing** (Hypothesis, fast-check) or **fuzzing** when the input space is too wide to pick cases by hand: a parser, a format with many optional parts.
@@ -68,6 +68,8 @@ Apply the parts of this skill the change shows a signal for. A technique with no
 | Makes a remote call, opens a file or allocates per input item | A cost test counting it through a fake |
 | Runs unattended, on a schedule or with several workers | The rerun, concurrency and lease items of the fault checklist |
 | Touches auth, money, secrets or personal data | Abuser stories |
+| Has a state machine, a lease or concurrent writers whose interleavings no test can force | A **model** of that part alone (TLA+, Alloy, or Lean through an agent), checked for counterexamples; each counterexample is reproduced as a failing test before its fix. A person reads the properties the model checks: a weak property passes while the behaviour is wrong |
+| Parses or transforms a wide input space (a parser, a format, a round trip) | A property-based test with a fixed seed |
 | Is a new stage, or changes a stage's envelope, at production size | A full-size rehearsal |
 
 A change that shows none of these (a pure function, a rename, a one-off script run once by hand and watched) needs the functional tests only.
@@ -84,4 +86,4 @@ Break: a truncated file, a wrong encoding, the store refusing halfway. The last 
        it left partial rows, so it became a red test and then a fix.
 ```
 
-**Terms:** functional testing, data testing, shift left, operating envelope, boundary value analysis, fault-based testing, error guessing, property-based testing, fuzzing, fault injection, chaos engineering, consumer-driven contract test, data quality checks, scale test, soak test, smoke test, escaped defect, mutation testing. Source: Gayathri Mohan, *Full Stack Testing* (O'Reilly, 2022).
+**Terms:** functional testing, data testing, shift left, operating envelope, boundary value analysis, fault-based testing, error guessing, property-based testing, fuzzing, model checking, fault injection, chaos engineering, consumer-driven contract test, data quality checks, scale test, soak test, smoke test, escaped defect, mutation testing. Source: Gayathri Mohan, *Full Stack Testing* (O'Reilly, 2022).
