@@ -10,6 +10,8 @@ skills/<name>/          one folder per skill, directly under skills/
   agents/openai.yaml    Codex display name and invocation policy
   *.md                  reference files the skill loads when needed
 rules/*.md              always-on instructions, installed by a script
+output-styles/          Claude Code output styles (Brief), installed by the same script
+hooks/                  Claude Code hooks the Brief style relies on
 scripts/install-rules.sh
 .claude-plugin/         Claude Code plugin and marketplace manifests
 .codex-plugin/          Codex plugin manifest
@@ -58,7 +60,9 @@ git clone https://github.com/Med-Karim-Ben-Boubaker/karim-skills ~/karim-skills
 ~/karim-skills/scripts/install-rules.sh
 ```
 
-Run `--dry-run` first and show the user what would change. The script links Claude rules, so a `git pull` updates them; rerun it after a pull for Codex. It skips any rule file in `~/.claude/rules/` that isn't one of its links: report those to the user, and use `--force` only if they agree. `--claude` or `--codex` limits it to one tool; `--remove` uninstalls.
+For Claude Code it also installs the `Brief` output style ([`output-styles/brief.md`](output-styles/brief.md)) and three hooks from [`hooks/`](hooks): a per-prompt reminder of the reply shape, and a checker that holds HTML artifacts to a page budget. It sets `outputStyle` and adds the hooks to `~/.claude/settings.json`, backing it up first and leaving other settings and hooks alone. Why and how much it helps: [the research](docs/research/2026-12-14-brief-dense-replies-and-artifacts.md) and [the evals](output-styles/evals/results/iteration-2/benchmark.md). Codex has no output styles or hooks, so it gets only the rules.
+
+Run `--dry-run` first and show the user what would change. The script links Claude rules and the style, and the hooks run from the clone, so a `git pull` updates them; rerun it after a pull for Codex. It skips any rule file in `~/.claude/rules/` that isn't one of its links: report those to the user, and use `--force` only if they agree. `--claude` or `--codex` limits it to one tool; `--remove` uninstalls.
 
 ### Update
 

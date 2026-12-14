@@ -5,7 +5,10 @@ usage() {
   cat <<'USAGE'
 Install the rules in rules/*.md for Claude Code and Codex.
 
-  Claude Code: links each rule into ~/.claude/rules/ (or $CLAUDE_CONFIG_DIR/rules/).
+  Claude Code: links each rule into ~/.claude/rules/ (or $CLAUDE_CONFIG_DIR/rules/),
+               links output-styles/*.md into ~/.claude/output-styles/, and adds the
+               Brief output style and the hooks in hooks/ to ~/.claude/settings.json
+               (backed up first; other settings and hooks are left alone).
   Codex:       writes all rules into one managed block in ~/.codex/AGENTS.md
                (or $CODEX_HOME/AGENTS.md); the rest of that file is left alone.
 
@@ -23,7 +26,10 @@ USAGE
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 rules_dir="$repo/rules"
-claude_rules="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/rules"
+claude_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+claude_rules="$claude_dir/rules"
+claude_styles="$claude_dir/output-styles"
+styles_dir="$repo/output-styles"
 codex_agents="${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
 begin_marker="<!-- karim-skills rules: begin (managed by scripts/install-rules.sh; edits inside are overwritten) -->"
 end_marker="<!-- karim-skills rules: end -->"
@@ -63,6 +69,19 @@ install_claude() {
       echo "claude: linked      $target"
     fi
   done
+  run mkdir -p "$claude_styles"
+  for style in "$styles_dir"/*.md; do
+    target="$claude_styles/$(basename "$style")"
+    if [[ -L "$target" && "$(readlink -f "$target")" == "$(readlink -f "$style")" ]]; then
+      echo "claude: up to date  $target"
+    elif [[ -e "$target" || -L "$target" ]] && (( !force )); then
+      echo "claude: skipped     $target exists and is not ours (rerun with --force to replace)"
+    else
+      run ln -sfn "$style" "$target"
+      echo "claude: linked      $target"
+    fi
+  done
+  python3 -I "$repo/scripts/claude-settings.py" install "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
 }
 
 remove_claude() {
@@ -72,6 +91,13 @@ remove_claude() {
       echo "claude: removed     $target"
     fi
   done
+  for target in "$claude_styles"/*.md; do
+    if [[ -L "$target" && "$(readlink -f "$target")" == "$styles_dir"/* ]]; then
+      run rm "$target"
+      echo "claude: removed     $target"
+    fi
+  done
+  python3 -I "$repo/scripts/claude-settings.py" remove "$claude_dir/settings.json" "$repo" $( (( dry_run )) && echo --dry-run )
 }
 
 strip_block() {
