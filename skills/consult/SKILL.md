@@ -8,7 +8,7 @@ Reach a **shared understanding** with the user, written down as a **contract** t
 ## Before the first round
 
 - If the repo has a `GLOSSARY.md` or `docs/adr/`, read them (and `docs/agents/domain.md` when it exists), and use the glossary's words in every question.
-- Facts are yours, never the user's. Find what the code, data, docs or a CLI can answer with a subagent; for knowledge outside the repo, call the Skill tool with "research". A question waiting on a fact waits; ask the rest now.
+- Facts are yours, never the user's. Find what the code, data, docs or a CLI can answer with a Haiku 5.5 subagent; for knowledge outside the repo, call the Skill tool with "research". A question waiting on a fact waits; ask the rest now.
 
 ## What reaches the user
 

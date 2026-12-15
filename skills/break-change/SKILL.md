@@ -44,4 +44,4 @@ The author tested the user flow; this pass assumes the work breaks and finds whe
 
 ## After the report
 
-Run on your own work, fix each break now, red → green through `tdd`, fixing where it first went wrong (`principle-fix-root-causes`). Run as a subagent for `implement`, stop at the report: the author takes each break back to Building.
+Run on your own work, fix each break now, red → green through `tdd`, fixing where it first went wrong (`principle-fix-root-causes`). Run as a subagent on Opus 5.5 at effort `medium` for `implement`, stop at the report: the author takes each break back to Building.

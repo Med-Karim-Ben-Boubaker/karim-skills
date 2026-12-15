@@ -15,7 +15,7 @@ A repo standard that requires a comment or docstring (a documented rule, or a li
 
 ## Steps
 
-1. **Spawn the reviewer.** Start one subagent with a fresh context. Its prompt is [references/comment-reviewer.md](references/comment-reviewer.md) verbatim, then the scope and any comment the repo's standard requires. It deletes comments and reports; it never changes application code.
+1. **Spawn the reviewer.** Start one subagent on Haiku 5.5 with a fresh context: it follows a fixed brief, and you judge its work in step 2. Its prompt is [references/comment-reviewer.md](references/comment-reviewer.md) verbatim, then the scope and any comment the repo's standard requires. It deletes comments and reports; it never changes application code.
 2. **Judge its report and diff.** Reject:
    - edits to application code, or to files outside the scope;
    - deletions of a comment the keep-list protects;

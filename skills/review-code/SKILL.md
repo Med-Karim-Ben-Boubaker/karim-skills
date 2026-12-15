@@ -44,7 +44,7 @@ The checks are in [baseline.md](baseline.md), each as *signal* → *fix*, groupe
 
 ### 4. Spawn the two subagents in parallel
 
-Issue both subagent calls together, in the foreground, and aggregate the reports they return.
+Issue both subagent calls together, in the foreground, each on Opus 5.5 at effort `medium`, and aggregate the reports they return.
 
 **Standards subagent prompt** should include:
 

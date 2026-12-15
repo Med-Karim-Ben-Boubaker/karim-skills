@@ -26,8 +26,8 @@ Open → Running → Integrating → Waiting → Closed
 
 ## Workers
 
-- **One child, one worker, one worktree.** Claim the child (assign it) before its worker starts. Start each worker with a fresh context window and only **context pointers**: the spec, its ticket, research notes, earlier commits. How a worker is started, messaged, waited for and cleaned up follows the environment's own rules where it has them (the `workers` rule); otherwise, a subagent with worktree isolation, run in the background with a time budget tracked in a progress file (the `watchable-commands` rule).
+- **One child, one worker, one worktree.** Claim the child (assign it) before its worker starts. Start each worker on Opus 5.5 at effort `medium`, with a fresh context window and only **context pointers**: the spec, its ticket, research notes, earlier commits. How a worker is started, messaged, waited for and cleaned up follows the environment's own rules where it has them (the `workers` rule); otherwise, a subagent with worktree isolation, run in the background with a time budget tracked in a progress file (the `watchable-commands` rule).
 - **The tracker is the only coordination.** No worker is told about another's work. On `conflict`, send the sync to that child's worker, or a fresh one in its worktree.
-- **Exploration first, optionally.** One exploration subagent may read the code and docs the tickets need and save its notes outside the repo, for every worker to read.
+- **Exploration first, optionally.** One exploration subagent on Haiku 5.5 may read the code and docs the tickets need and save its notes outside the repo, for every worker to read.
 - **Only the merge into the default branch waits for the user.** A child merges into the feature branch on its own checks: its tests, `break-change` where its scenarios earn it, `review-code`'s Spec axis and `prove-change` (**Hardening by signal** in SKILL.md). The feature branch gets `remove-comments` and the full `review-code` once, in **Integrating**.
 - **Checks.** Each child runs only the tests of what it changed. The full suite, e2e and CI run once per merge into the default branch.
