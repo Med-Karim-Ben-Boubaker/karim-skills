@@ -58,7 +58,7 @@ Ready → Claimed → Building ⇄ Reviewing → Proving → Waiting → Merged 
 | `feature` | One row of the brief's scenarios table at a time: build it until it works, then test it at the level its row names (`tdd`, **Testing a scenario**) |
 | `chore`, or any ticket that changes no behaviour (a prefactor, a migration batch) | The change itself; the tests that already cover the code are its check |
 
-A feature that changes behaviour and whose brief has no scenarios table gets one first, appended to the ticket as `write-issue`'s SCENARIOS.md says. When a person is driving this run, they approve it before you build; as a worker, build from it and list it under `## Open questions`.
+A feature that changes behaviour and whose brief has no scenarios table gets one first, mapped with `map-scenarios` and appended to the ticket as `write-issue`'s SCENARIOS.md says. When a person is driving this run, they approve it before you build; as a worker, build from it and list it under `## Open questions`.
 
 **Hardening by signal.** Each pass costs a subagent and a round of fixes, so a ticket gets the passes its change earns.
 

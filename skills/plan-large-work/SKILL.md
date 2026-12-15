@@ -1,6 +1,6 @@
 ---
 name: plan-large-work
-description: "Plans work too big or too foggy for one agent session as a map of decision tickets (research, prototype, consultation, task) on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, ambiguous, multi-session work or map its open decisions."
+description: "Plans work too big or too foggy for one agent session as a map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, ambiguous, multi-session work or map its open decisions."
 ---
 
 Some work is too big or too foggy to plan in one session: the technology, the approach or the structure is still open, and someone has to research, prototype and decide before anyone can build. This skill charts that work as a **map** on the repo's issue tracker: one issue naming the **destination**, with **decision tickets** as its children. Each ticket is a question whose answer is a decision, not a slice of the build. Sessions resolve the tickets one at a time until nothing is left to decide. The map produces decisions, not deliverables, unless its **Notes** say this effort carries execution into the map itself.

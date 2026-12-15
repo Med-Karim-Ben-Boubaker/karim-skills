@@ -1,6 +1,6 @@
 ---
 name: principle-test-what-breaks
-description: "Tests what breaks, not only the user flow: names every limit and failure mode in the spec, adds limit, cost and fault tests beside functional ones, attacks finished work with hostile input, keeps checks on a trigger, and turns escaped defects into tests. Use when specifying, choosing test cases, testing code that takes outside data, or after a bug escaped."
+description: "Tests what breaks, not only the user flow: limits and failure modes in the spec, limit, cost and fault tests beside functional ones, hostile input against finished work, checks on a trigger, escaped defects turned into tests. Use when choosing test cases, testing code that takes outside data, or after a bug escaped."
 ---
 
 # Test What Breaks
@@ -11,7 +11,7 @@ A limit or a fault found by a real run costs a failed run, a diagnosis and a rer
 
 ## Spec: name what breaks
 
-Written into the spec's **Limits and Failure Modes** (`write-spec`), before any code.
+Written into the spec's **Limits and Failure Modes** (`write-spec`), before any code. `map-scenarios` is the step that finds them: it measures the worst real input and each fixed number, and maps the domain cases with the user.
 
 - **Operating envelope.** For each stage: the input size range, each external cap (bytes, tokens, pixels, rate), each resource cap (memory, open files, connections), and each time cap (lease TTL, timeout, budget) against the longest step inside it. Size concurrency with **Little's law**: in flight = arrival rate × latency.
 - **Worst real inputs.** Pull the largest, strangest and most broken samples from the real source before building: the biggest file, the oddest format, the category with **data skew**.

@@ -17,6 +17,7 @@ The author tested the user flow; this pass assumes the work breaks and finds whe
    - each fault checklist item this seam can really meet,
    - each limit of the **operating envelope**, at its boundary,
    - each failure mode the spec names, and each one it should have named,
+   - each attack `map-scenarios` handed on: a scenario only running code can show, such as an interleaving or a library's cancellation semantics,
    - **error guessing** from this code's past bugs: closed bug issues on the tracker that touch the same module, and `git log` of its fixes.
 
    Order the list the way exploratory testing walks it: functional flows first (the single flow, the **repeat flow** with the same input again, the **multi-user flow** with two at once), then failures and error handling, then cross-functional aspects (security, performance, privacy).

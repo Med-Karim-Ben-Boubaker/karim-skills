@@ -1,6 +1,6 @@
 ---
 name: use-browser
-description: "Picks one browser tool per job and drives it: agent-browser to test, dogfood, debug (network, console, DOM, performance) and record video proof of a web app; opencli to read data from the user's logged-in Chrome (X, LinkedIn); T3 Code's preview only when the user watches. Use before any browser work, including proving a UI change or reproducing a frontend bug."
+description: "Picks one browser tool per job and drives it: agent-browser to test, dogfood, debug and record video proof of a web app; opencli to read data from the user's logged-in Chrome; T3 Code's preview only when the user watches. Use before any browser work, including proving a UI change or reproducing a frontend bug."
 ---
 
 # Use the browser

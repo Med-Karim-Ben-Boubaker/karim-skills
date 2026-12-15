@@ -58,7 +58,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 ## Limits and Failure Modes
 
-What breaks, named before building (`principle-test-what-breaks`, **Spec**):
+What breaks, named before building (`principle-test-what-breaks`, **Spec**). Fill it from the envelope of `map-scenarios`: when the conversation holds no map, call the Skill tool with "map-scenarios" before writing this section.
 
 - **Operating envelope**: each limit with its number (input size, external caps, resource caps, time caps against the longest step), and the back-of-the-envelope estimate behind the concurrency
 - **Worst real inputs**: the largest, strangest and most broken samples, and where they come from

@@ -1,6 +1,6 @@
 ---
 name: prove-change
-description: "Proves a change works by running the software as it is meant to run (CLI, pages, API, a deployed dev environment) for each acceptance criterion, capturing output, a screenshot or, for motion, a video, and looking at it: Proven, Failed or Unproven. Use after building, before a merge request goes ready, or when asked to prove or demo a change."
+description: "Proves a change works by running the software as it is meant to run for each acceptance criterion, capturing output, a screenshot or, for motion, a video, and looking at it: Proven, Failed or Unproven. Use after building, before a merge request goes ready, or when asked to prove or demo a change."
 ---
 
 # Prove a change

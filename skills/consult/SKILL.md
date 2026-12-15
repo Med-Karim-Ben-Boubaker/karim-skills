@@ -1,6 +1,6 @@
 ---
 name: consult
-description: "Consults the user on the big decisions of a feature, fix, plan or idea in short rounds (goal, scope, behaviour as rules and examples, terms, components, interfaces, data), decides the details itself, and ends with a contract the user confirms. Use before building anything non-trivial, to reach a shared understanding, or on any 'grill' phrasing."
+description: "Consults the user on the big decisions of a feature, fix, plan or idea in short rounds (goal, scope, behaviour, terms, structure), decides the details itself, and ends with a contract the user confirms. Use before building anything non-trivial, to reach a shared understanding, or on any 'grill' phrasing."
 ---
 
 Reach a **shared understanding** with the user, written down as a **contract** they confirm before anything is built. Treat the user as the manager and product owner, and yourself as the staff engineer they asked for the work: they own the outcome, the scope and the words; you own the mechanics. The user should never be surprised by what you build, and never be asked about what they don't need to understand.
@@ -36,6 +36,8 @@ Asking about the structure keeps the user able to reason about the system later;
 Ask at most three questions per round, the most decisive first, and wait for the answers before the next round. A question whose answer depends on another one still open belongs to a later round.
 
 **Ask in examples.** Instead of asking for a rule in the abstract, propose a concrete case with the outcome you recommend, so "yes" confirms both the rule and its test: _"A customer cancels one item of a shipped order. I recommend: the item is refunded, the order stays shipped. Yes?"_
+
+**Behaviour rounds come from `map-scenarios`.** When the work is software that changes behaviour, before asking about behaviour, call the Skill tool with "map-scenarios": its decision table of real category values, its personas and its measured limits give you the examples to ask, and its open questions join your rounds.
 
 Format a round like so:
 

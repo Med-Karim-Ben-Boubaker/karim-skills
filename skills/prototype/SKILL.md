@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Builds throwaway code that answers one design question: a single-file HTML walkthrough for a logic or state model, or switchable UI variations on one route. Use when the user wants to sanity-check whether a state model or logic holds up, explore what a UI should look like, or settle a design fork by running something instead of debating it."
+description: "Builds throwaway code that answers one design question: a single-file HTML walkthrough for a logic or state model, or switchable UI variations on one route. Use to check whether a state model or logic holds up, explore what a UI should look like, or settle a design fork by running it."
 ---
 
 # Prototype

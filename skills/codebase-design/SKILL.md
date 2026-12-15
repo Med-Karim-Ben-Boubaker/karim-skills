@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Shared vocabulary and tests for deep modules: module, interface, depth, seam, adapter, leverage, locality, the deletion test, and designing an interface twice. Use when designing or improving a module's interface, finding deepening opportunities, deciding where a seam goes, or making code more testable or AI-navigable. For types and the direction of dependencies between core and edge, use principle-design-the-core."
+description: "Shared vocabulary and tests for deep modules: depth, seam, adapter, locality, the deletion test, designing an interface twice. Use when designing or improving a module's interface, finding deepening opportunities, deciding where a seam goes, or making code more testable or AI-navigable. For types and the direction of dependencies between core and edge, use principle-design-the-core."
 ---
 
 # Codebase Design
