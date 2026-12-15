@@ -71,5 +71,6 @@ Rules of judgement the agent applies while it works, one question each. The core
 | [`design-for-operations`](principle-design-for-operations/SKILL.md) | Will it run, crash, rerun, configure and deploy the same way everywhere? |
 | [`test-what-breaks`](principle-test-what-breaks/SKILL.md) | What breaks it (limits, bad input, faults), which stage catches each, and which check keeps catching it? |
 | [`let-models-judge`](principle-let-models-judge/SKILL.md) | Which part needs a model's judgement, which needs a code check, how is a wrong answer fixed, and when does an eval run? |
+| [`write-production-react`](principle-write-production-react/SKILL.md) | Who owns each piece of state, can a late answer or a second copy show wrong data, and does each region load and fail on its own? |
 
 Covered by other skills, so no principle: deep modules and seams (`codebase-design`), design patterns (`design-patterns`), writing tests through interfaces (`tdd`), attacking finished work (`break-change`), the project's vocabulary and ADRs (`model-domain`), the debugging loop (`diagnose-bug`), turning recurring corrections into checks (`run-retro`). Trade-offs are named where decisions are made: in `consult`'s recommendations and in ADRs.

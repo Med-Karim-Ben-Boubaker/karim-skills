@@ -42,6 +42,7 @@
     "./skills/principle-design-the-core",
     "./skills/principle-design-for-operations",
     "./skills/principle-let-models-judge",
-    "./skills/principle-test-what-breaks"
+    "./skills/principle-test-what-breaks",
+    "./skills/principle-write-production-react"
   ]
 }
