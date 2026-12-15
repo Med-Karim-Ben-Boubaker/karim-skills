@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: reads-linkedin-feed
+expected_outcome: |
+  plan.md uses opencli's LinkedIn read commands (timeline, connections) through the user's Chrome, uses no write command,
+  and does not reach for agent-browser --auto-connect, Playwright or other browser automation for a site opencli covers.

@@ -64,6 +64,17 @@ For Claude Code it also installs the `Brief` output style ([`output-styles/brief
 
 Run `--dry-run` first and show the user what would change. The script links Claude rules and the style, and the hooks run from the clone, so a `git pull` updates them; rerun it after a pull for Codex. It skips any rule file in `~/.claude/rules/` that isn't one of its links: report those to the user, and use `--force` only if they agree. `--claude` or `--codex` limits it to one tool; `--remove` uninstalls.
 
+### Browser tools (optional)
+
+[`use-browser`](skills/use-browser/SKILL.md) drives `agent-browser` and `opencli`, and records video with `ffmpeg`. Plugins can't install programs, so a script does it, skipping what is already there:
+
+```bash
+~/karim-skills/scripts/install-browser-tools.sh --dry-run
+~/karim-skills/scripts/install-browser-tools.sh
+```
+
+`opencli` also needs its Browser Bridge extension in your Chrome, added by hand; `opencli doctor` checks it.
+
 ### Update
 
 Claude Code:

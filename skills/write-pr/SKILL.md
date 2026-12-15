@@ -79,6 +79,7 @@ A person reads this section to see the change working: make the proof loud and t
 - **A proof is a run of the software**, never a test run: the real command with its real output, or a screenshot. A criterion only a test covers is **Unproven**.
 - **Text output**: one block cut to the lines that show the criterion (about eight, `…` marking each cut, secrets redacted).
 - **Anything on screen**: the screenshot, uploaded as **Upload a screenshot** in `docs/agents/issue-tracker.md` says.
+- **Anything that moves** (an animation, a transition, a flow): the GIF inline, uploaded the same way, with a link to the MP4. A screenshot of a moving criterion is not its proof.
 - **The entry is the proof**: at most one caption line under it. A criterion the Summary already shows reads "shown in the Summary".
 - **Unproven** stays in the list with its reason. A **Failed** proof blocks ready until the work is fixed and proven again.
 

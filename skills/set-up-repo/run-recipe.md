@@ -39,7 +39,8 @@ Ready when: <!-- the log line, or the URL that answers -->
 
 ```sh
 <command> 2>&1 | tee "$OUT/<step>.txt"
-npx playwright screenshot --viewport-size=1280,800 "<url>" "$OUT/<page>.png"
+agent-browser --session <app> open "<url>" && agent-browser --session <app> set viewport 1280 800 && agent-browser --session <app> screenshot "$OUT/<page>.png"
+agent-browser --session <app> record start "$OUT/<flow>.mp4" --contact-sheet   # anything that moves; `record stop` ends it
 ```
 
 ## Stop
