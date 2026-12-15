@@ -1,127 +1,53 @@
 ---
 name: plan-large-work
-description: "Plans work too big for one agent session as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, multi-session work or map its open decisions."
+description: "Plans work too big or too foggy for one agent session as a map of decision tickets (research, prototype, consultation, task) on the issue tracker, resolved one at a time until the way to the destination is clear. Use when the user or a calling skill asks to plan large, ambiguous, multi-session work or map its open decisions."
 ---
 
-A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
+Some work is too big or too foggy to plan in one session: the technology, the approach or the structure is still open, and someone has to research, prototype and decide before anyone can build. This skill charts that work as a **map** on the repo's issue tracker: one issue naming the **destination**, with **decision tickets** as its children. Each ticket is a question whose answer is a decision, not a slice of the build. Sessions resolve the tickets one at a time until nothing is left to decide. The map produces decisions, not deliverables, unless its **Notes** say this effort carries execution into the map itself.
 
-The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+The map's body, the ticket body, an example map and the tracker mechanics are in [MAP.md](MAP.md): read it before you create or edit a map or a ticket.
 
-## Plan, don't do
+## Chart the map
 
-This skill is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you've reached the edge of the map and it's time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables. When the way is clear and the map hands off, close the map as done, linking the spec it hands to; every ticket on it is closed or out of scope by then.
+The user brings a loose idea.
 
-## Refer by name
+1. **Name the destination.** Call the Skill tool with "consult" to agree what this map leads to: a spec to hand off, a decision to lock, or a change made in place. The destination fixes the scope, so it is settled first.
+2. **Map the frontier.** Consult again, breadth-first this time: fan out across the whole space to surface the open decisions and the first ones takeable now, instead of going deep on one. If no fog remains (the way is already clear and the whole job fits one session), the work needs no map: say so and ask the user how to proceed.
+3. **Create the map** (label `plan:map`): Destination and Notes filled in, Decisions so far empty, the fog sketched into **Not yet specified**, and whatever naming the destination ruled out listed under **Out of scope**.
+4. **Create the tickets you can specify now** as child issues of the map, each with its `plan:<type>` label. Then, in a second pass, wire the blocking edges and cross-references with the real ids: issues need ids before they can point at each other, and a placeholder `#<n>` auto-links to an unrelated issue.
+5. **Start the research.** For each `plan:research` ticket, claim it, then start a subagent with a fresh context window that calls the Skill tool with "research", in parallel. Tell it to post its cited findings as the ticket's resolution comment instead of a file in the repo (the comment is where every later session will look, and a file in this working tree would reach no one), close the ticket, and add the ticket's line to the map's Decisions so far.
+6. Stop. Charting is one session's work: resolve nothing else by hand.
 
-Every map and ticket is an issue, so it has a **name**: its title. In everything the human reads (narration, the map's Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don't vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
+## Work through the map
 
-## The Map
+The user brings a map (a link or a number), and optionally a ticket. Without a ticket, you pick it.
 
-The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`, the canonical artifact. Its tickets are child issues of the map.
+1. **Load the map**: its body only, not every ticket.
+2. **Choose and claim.** Take the ticket the user named, or else the first ticket on the frontier. Claim it before any other work (assign it to the dev driving the map), so concurrent sessions skip it.
+3. **Resolve it as its type** (see Ticket types). The type is on the `plan:<type>` label, not in the body. Fetch the full body of a related or closed ticket when you need it, and call the Skill tool for each skill the map's Notes name.
+4. **Record the resolution**: post the answer as a comment, close the ticket, and add one line to the map's Decisions so far: the ticket's name linked, and the gist of the answer.
+5. **Advance the frontier.** Create the tickets the answer makes specifiable and clear their patch from **Not yet specified**. Update or close tickets the answer invalidates. Rule a ticket out of scope when it turns out to sit beyond the destination.
+6. Stop after this one ticket. One decision per session keeps each answer considered and the map consistent for others working it in parallel. Research tickets are the exception: they run in parallel subagents.
 
-The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
+When nothing is left to decide (every ticket closed or out of scope, Not yet specified empty), the map has reached its destination: when that is a spec, call the Skill tool with "write-spec" from the decisions and link the spec from the map; when it is a decision or an in-place change, record where it landed. Then close the map.
 
-**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/set-up-repo`. Consult the tracker doc's "Wayfinding operations" section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
+## Ticket types
 
-### The map body
+| Type | Who | Resolved by | Use when |
+|---|---|---|---|
+| `research` | agent alone | a subagent calling the Skill tool with "research"; findings cited in the resolution | a decision waits on a fact outside the repo: docs, a third-party API, a knowledge base |
+| `prototype` | with the user | calling the Skill tool with "prototype"; the prototype linked from the ticket | "how should it look" or "how should it behave" is the question, and something concrete to react to settles it faster than talk |
+| `consultation` | with the user | calling the Skill tool with "consult"; the confirmed contract is the answer | a decision about goal, scope, behaviour, terms or structure. The default type. |
+| `task` | the agent where it can, else the user from a checklist | doing the work; the answer records what was done and the facts later tickets need (where credentials live, new URLs, row counts) | manual work must happen before a decision can be made: signing up for a service to judge its API, getting access, moving data to see its shape |
 
-The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are open child issues, found by query.
+A ticket worked with the user resolves only through that live exchange: answering the user's side yourself defeats the ticket.
 
-```markdown
-## Destination
+## Ticket or fog
 
-<what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.>
+Chart only what you can see. A question you can state precisely now is a **ticket**, even if it is blocked and can't be answered yet. A question you can't yet phrase that sharply is **fog**: write it loosely under **Not yet specified**, and graduate it into tickets (one, several or none) once the frontier reaches it.
 
-## Notes
+Work beyond the destination is **out of scope**, not fog: it never graduates. Close such a ticket and give it one line under **Out of scope** with the reason. It stays out of Decisions so far, which records only the route actually walked.
 
-<domain; skills every session should consult; standing preferences for this effort>
+## Names, not numbers
 
-## Decisions so far
-
-<!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->
-
-- [<closed ticket title>](link): <one-line gist of the answer>
-
-## Not yet specified
-
-<!-- see "Fog of war": in-scope fog you can't ticket yet; graduates as the frontier advances -->
-
-## Out of scope
-
-<!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
-```
-
-### Tickets
-
-Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question, sized to fit one agent session with room to spare:
-
-```markdown
-## Question
-
-<the decision or investigation this ticket resolves>
-```
-
-Each ticket carries a `wayfinder:<type>` label, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` labels are the only labels a map and its tickets carry, never an issue label like `stage::ready`: they are decisions, not implementation work.
-
-A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
-
-Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
-
-The answer isn't part of the body; it's recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
-
-## Ticket Types
-
-Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).
-
-- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with "research". Use when knowledge outside the current working directory is required.
-- **Prototype** (HITL): Raise the fidelity of the discussion by making a cheap, rough, concrete artifact to react to (an outline, a rough take, a stub, or UI/logic code) by calling the Skill tool with "prototype". Links the prototype as an asset. Use when "how should it look" or "how should it behave" is the key question.
-- **Grilling** (HITL): Conversation. The default case. Always call the Skill tool twice, for "grill" and "model-domain".
-- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
-
-## Fog of war
-
-The map is _deliberately_ incomplete: don't chart what you can't yet see. Beyond the live tickets lies the **fog of war**: the dim view of decisions and investigations you can tell are coming but can't yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever's now specifiable into fresh tickets, one at a time, until the way to the destination is clear and no tickets remain.
-
-The map's **Not yet specified** section is where that dim view is written down: the suspected question, the area to revisit later. It's the undiscovered frontier _toward_ the destination: everything here is in scope, just not sharp enough to ticket. Write as loosely or as fully as the view allows; it doubles as a signpost for collaborators reading where the effort is headed.
-
-**Fog or ticket?** The test is whether you can state the question precisely now, _not_ whether you can answer it now.
-
-- **Ticket when** the question is already sharp, even if it's blocked and you can't act on it yet.
-- **Not yet specified when** you can't yet phrase it that sharply. Don't pre-slice the fog into ticket-sized pieces: it's coarser than a ticket, and one patch may graduate into several tickets, or none, once the frontier reaches it.
-
-**Not yet specified** excludes what's already decided (Decisions so far), what's already a live ticket, and what's out of scope (the next section).
-
-## Out of scope
-
-Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: it isn't fog, and it doesn't belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you've consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
-
-Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
-
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
-
-## Invocation
-
-Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
-
-### Chart the map
-
-User invokes with a loose idea.
-
-1. **Name the destination.** Call the Skill tool twice, for "grill" and "model-domain", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
-2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
-6. Stop: charting is one session's work; it hand-resolves nothing.
-
-### Work through the map
-
-User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
-
-1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
-3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "grill" and "model-domain".
-4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
-
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+In everything the user reads, refer to a map or ticket by its title, with the link inside it: `[Pick the queue technology](…)`, not `#42`. A list of bare numbers can't be read at a glance.

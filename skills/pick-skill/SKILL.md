@@ -15,7 +15,7 @@ A **flow** is a path through the skills. Most paths run along one **main flow**,
 
 The route most work travels. You have an idea and want it built.
 
-1. **`/grill`** sharpens the idea by interview, in short rounds. In a repo it reads `GLOSSARY.md` and the ADRs first and records the terms and decisions that settle, through `/model-domain`; with no repo under it, it simply interviews.
+1. **`/consult`** agrees the big decisions with you in short rounds (goal, scope, behaviour as rules and examples, terms, components, interfaces, data), decides the details itself, and ends with a **contract** you confirm. In a repo it reads `GLOSSARY.md` and the ADRs first and records the terms and decisions that settle, through `/model-domain`; with no repo under it, it simply consults.
 2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/hand-off`** in both directions (a prototype lives in its own directory, which is exactly what `/hand-off` is for; see Phase boundaries):
    - **`/hand-off`** out, then open a fresh session against that file,
    - **`/prototype`** to answer the question with throwaway code,
@@ -36,7 +36,7 @@ The route most work travels. You have an idea and want it built.
 
 ### Context hygiene
 
-Keep steps 1–3 in **one unbroken context window** (don't compact or clear until the child tickets are filed) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket. Run `/run-retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
+Keep steps 1–3 in **one unbroken context window** (don't compact or clear until the child tickets are filed) so the consultation, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket. Run `/run-retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.
 
 The limit on this is the **smart zone**: the part of the context window within which the model still reasons sharply. If a session approaches it before the tickets are filed, don't push on degraded; `/compact` at the nearest phase boundary and carry on (see Phase boundaries).
 
@@ -44,9 +44,9 @@ The limit on this is the **smart zone**: the part of the context window within w
 
 A starting situation that generates work, then merges onto the main flow.
 
-- **Something's broken** → **`/diagnose-bug`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/run-retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, design one with **`/codebase-design`** and settle it with **`/grill`**.
+- **Something's broken** → **`/diagnose-bug`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/run-retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, design one with **`/codebase-design`** and settle it with **`/consult`**.
 
-- **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/plan-large-work`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill`** sharpens an idea you can hold in one session, `/plan-large-work` is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
+- **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/plan-large-work`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **map** of **decision tickets** (research, prototype, consultation, task) on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/consult`** settles an idea you can hold in one session, `/plan-large-work` is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
 
   When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/write-spec`**, which collapses the map's linked decisions into a buildable plan, then `/write-issue` for the child tickets and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
 
@@ -54,12 +54,12 @@ A starting situation that generates work, then merges onto the main flow.
 
 Two references that run *beneath* the other skills, each the single source of truth for its vocabulary. Reach for them directly when the **words**, not the process, are the problem; or let the skills above pull them in.
 
-- **`/model-domain`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/grill` drives to keep `GLOSSARY.md` a clean glossary.
+- **`/model-domain`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/consult` drives to keep `GLOSSARY.md` a clean glossary.
 - **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` speaks it.
 
 ## Phase boundaries
 
-A **phase** is a chunk of work inside a session: the grilling, the implementation, the QA. At the **boundary** between two of them you have five options, and picking between them is the fuzziest decision in this whole map:
+A **phase** is a chunk of work inside a session: the consultation, the implementation, the QA. At the **boundary** between two of them you have five options, and picking between them is the fuzziest decision in this whole map:
 
 - **Continue**: stay put. Costs nothing, loses nothing.
 - **`/clear`**: empty the window, when nothing here matters to what's next.
@@ -73,12 +73,12 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree: the five q
 
 Off the main flow entirely.
 
-- **`/grill`** works off the main flow too: on a plan, a design, a piece of writing, anything you want stress-tested. Short rounds of at most three questions, facts are the agent's job and decisions are yours. `/plan-large-work` runs it internally.
+- **`/consult`** works off the main flow too: on a plan, a design, a piece of writing, anything you want stress-tested. Short rounds of at most three questions, facts are the agent's job and decisions are yours, and only decisions you'd need to understand reach you. `/plan-large-work` runs it internally.
 - **`/prototype`** is a small, throwaway program that answers one design question: does this state model feel right, or what should this UI look like. Throwaway is a constraint on how the code is written, not a promise to destroy it: the answer folds into the real code, and the prototype itself is kept as a **primary source** on a `prototype/<name>` branch out of main, pointed at from the implementation issue. It's the detour in step 2 of the main flow, but reach for it any time a design question is hard to settle on paper.
-- **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/grill`, since research feeds the thinking rather than replacing it.
+- **`/research`**: delegate reading legwork to a **background agent**: it investigates a question against **primary sources**, then leaves a cited Markdown file in the repo. Keep working while it reads. The file it produces is something to take *into* the main flow at `/consult`, since research feeds the thinking rather than replacing it.
 - **`/write-issue`** records work for later instead of doing it now: a bug, an idea or a chore, with one kind and one stage, a title that names the problem, and the template for its kind. The agent reaches for it on its own whenever it files or moves an issue, and it splits big work into child tickets; `/write-spec` and `/diagnose-bug` follow it.
-- **`/write-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/grill`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/grill` or `/write-spec`.
-- **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
+- **`/write-questionnaire`** comes in when the thing blocking you isn't in your head or the codebase but in **someone else's**, and it writes them a questionnaire to fill in. It's the inverse of `/consult`: instead of interviewing you about the subject, it interviews you about the **send** (who it's going to, what you need back) and aims the questions at the gap. What comes back is material for `/consult` or `/write-spec`.
+- **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/consult` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`/deepen-task`** is for when you want a task done really well rather than done more: the agent names what the best professional in the field would start from, which instruments they would use and what outside judge would prove the result, rewrites the task to ask for exactly that, then carries it out. Reach for it when an answer came back as a markdown table where a model, a database or a benchmark belonged.
 - **`/write-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 - **`/diagram-code`** is for **humans** who'd rather look than read: it turns a piece of code into technical diagrams (architecture, data flow, sequence, state, ER, and more) on a self-contained HTML page in Eraser's style, where every box and arrow links back to its source line, and linked pages drill down when the code nests. Ask for the diagram you want; it draws only that.

@@ -52,7 +52,7 @@ Called by name, by you, an agent, a worker or another skill.
 
 Called by name, or picked by the agent when the task matches.
 
-- **[grill](./grill/SKILL.md)**: Interview the user in short rounds about a plan, decision or idea until every branch of the design tree is settled; reads the glossary and ADRs first and records what settles.
+- **[consult](./consult/SKILL.md)**: Agree the big decisions of a feature, fix or plan with the user in short rounds (goal, scope, behaviour as rules and examples, terms, structure), decide the details yourself, and end with a contract the user confirms; reads the glossary and ADRs first and records what settles.
 - **[write-for-agents](./write-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 - **[design-patterns](./design-patterns/SKILL.md)**: The 22 classic design patterns as a lookup from a signal in the code to the pattern it earns, simplest form first (a function, dict, generator or module before a class hierarchy).
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
@@ -71,4 +71,4 @@ Rules of judgement the agent applies while it works, one question each. The core
 | [`test-what-breaks`](principle-test-what-breaks/SKILL.md) | What breaks it (limits, bad input, faults), which stage catches each, and which check keeps catching it? |
 | [`let-models-judge`](principle-let-models-judge/SKILL.md) | Which part needs a model's judgement, which needs a code check, how is a wrong answer fixed, and when does an eval run? |
 
-Covered by other skills, so no principle: deep modules and seams (`codebase-design`), design patterns (`design-patterns`), writing tests through interfaces (`tdd`), attacking finished work (`break-change`), the project's vocabulary and ADRs (`model-domain`), the debugging loop (`diagnose-bug`), turning recurring corrections into checks (`run-retro`). Trade-offs are named where decisions are made: in `grill`'s recommendations and in ADRs.
+Covered by other skills, so no principle: deep modules and seams (`codebase-design`), design patterns (`design-patterns`), writing tests through interfaces (`tdd`), attacking finished work (`break-change`), the project's vocabulary and ADRs (`model-domain`), the debugging loop (`diagnose-bug`), turning recurring corrections into checks (`run-retro`). Trade-offs are named where decisions are made: in `consult`'s recommendations and in ADRs.

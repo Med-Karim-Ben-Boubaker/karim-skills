@@ -93,13 +93,13 @@ Create a GitLab issue.
 
 Run `glab issue view <number> --comments`.
 
-## Wayfinding operations
+## Large-work planning operations
 
 Used by `/plan-large-work`. The **map** is a single issue with **child** issues as tickets.
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `glab issue create --label wayfinder:map`. (On GitLab tiers with native epics, an epic may hold the map instead; a labelled issue works everywhere.)
-- **Child ticket**: a child task of the map (see **Children and dependencies**), labelled `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
+- **Map**: a single issue labelled `plan:map`, holding the body laid out in `plan-large-work`'s MAP.md. `glab issue create --label plan:map`. (On GitLab tiers with native epics, an epic may hold the map instead; a labelled issue works everywhere.)
+- **Child ticket**: a child task of the map (see **Children and dependencies**), labelled `plan:<type>` (`research`/`prototype`/`consultation`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: see **Block** under **Children and dependencies**. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's children (see **List the children**), keep the open ones carrying a `wayfinder:<type>` label, and drop any with an open blocker or an assignee; first in map order wins.
+- **Frontier query**: list the map's children (see **List the children**), keep the open ones carrying a `plan:<type>` label, and drop any with an open blocker or an assignee; first in map order wins.
 - **Claim**: `glab issue update <n> --assignee @me`, the session's first write.
 - **Resolve**: `glab issue note <n> --message "<answer>"`, then `glab issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.

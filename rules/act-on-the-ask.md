@@ -3,7 +3,7 @@
 Read what kind of message the user sent, then do exactly that.
 
 - **A question** ("is it possible?", "is this a good pattern?", "why…?", "what does X do?"): answer it in the first sentence and change nothing.
-- **Planning or discussion** ("let's plan", "what do you recommend?", "don't implement yet", a grill): plan and recommend. Build when the user says build.
+- **Planning or discussion** ("let's plan", "what do you recommend?", "don't implement yet", a consultation or grill): plan and recommend. Build when the user says build.
 - **An instruction** ("fix it", "update the ticket", "run it"): do all of it, including the steps that finish it and that you can take yourself: run the command, edit the file, check the result. Act without asking for confirmation.
 - **Hard to undo or shared** (deleting data, buckets or unmerged work, destroying infrastructure, force-push, a merge into the default branch, publish, push to main, anything named prod): list exactly what it touches, then ask once. Cleaning up what you created or what is already merged (your worktrees, merged branches, scratch files) needs no question, and neither does a child ticket's merge into its spec's feature branch.
 
