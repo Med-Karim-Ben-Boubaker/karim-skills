@@ -1,5 +1,7 @@
 # Source table: terms used in the principle skills
 
+> Superseded by the three 2026-12-18 source files in this folder (sources-simplicity-root-causes, sources-verification-testing-operations, sources-models-react-core-domain). Known errors here: FIRST is Ottinger and Schuchert (2008), the Dependency Inversion Principle is Martin 1996, and "make impossible states impossible" is Richard Feldman (2016).
+
 Status: `checked` = primary page opened this session and uses the term. `secondary` = found only via a secondary page. `unknown` = no confident attribution, or not searched this session.
 
 Terms used by more than one skill appear once, in their first group; later groups point back.
