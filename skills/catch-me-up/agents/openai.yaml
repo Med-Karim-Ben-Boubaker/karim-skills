@@ -1,0 +1,3 @@
+interface:
+  display_name: "Catch Me Up"
+  short_description: "What changed since my last message, and what waits on me"

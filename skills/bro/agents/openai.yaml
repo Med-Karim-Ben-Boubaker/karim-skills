@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bro"
+  short_description: "Say the last message again, plainly and shorter"

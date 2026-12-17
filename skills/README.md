@@ -50,6 +50,11 @@ Called by name, by you, an agent, a worker or another skill.
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
 - **[deepen-task](./deepen-task/SKILL.md)**: Do a task the way the best professional in its field would: name their raw material, instruments and outside judge, rewrite the task to ask for them, then carry it out until the judge has run.
 - **[sharpen-prompt](./sharpen-prompt/SKILL.md)**: Rewrite a prompt into a deeper one, without doing the work: the professional's raw material, methods and outside judge, experiments for choices data can settle, and taste choices left to you.
+- **[catch-me-up](./catch-me-up/SKILL.md)**: Coming back to a running chat: what changed since your last message, in plain words and small visuals, then every decision waiting on you with the agent's pick, evidence and risk. Changes nothing.
+- **[recall](./recall/SKILL.md)**: Where did I leave off: rebuilds your recent context from past agent sessions plus git, merge requests and issues, checks it against live state, and returns a short brief with one next move.
+- **[bro](./bro/SKILL.md)**: Say the last message again, shorter and plainer, adding nothing. For missing context, use `wait-what`.
+- **[how](./how/SKILL.md)**: How does this part of the codebase work: a read-only subagent writes an architecture explanation for an engineer new to the area, cited with `file:line`.
+- **[teach](./teach/SKILL.md)**: Understand a subsystem or change for real: `how` for how it works, the commit and review history for why, blended into one plain explanation at your pace, built up one diagram at a time.
 - **[make-video](./make-video/SKILL.md)**: Make a narrated explainer video (MP4) that teaches a concept, a book, a codebase or a change: motion graphics in a dark-whiteboard design system, one natural teacher voice (OpenRouter TTS), rendered with HyperFrames and checked by a one-pass Haiku QC panel.
 
 ### References and steps
