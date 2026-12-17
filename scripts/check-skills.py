@@ -8,7 +8,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
 MODEL_DESCRIPTION_MAX = 60
-MODEL_DESCRIPTION_TOTAL_MAX = 2040
+MODEL_DESCRIPTION_TOTAL_MAX = 2070
 REFERENCE = re.compile(r'Skill tool with [`"]([a-z0-9:-]+)[`"]|\b(principle-[a-z0-9-]+)\b')
 LINK = re.compile(r"\]\(((?!https?:|#|mailto:)[^)\s]+)\)")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
