@@ -1,11 +1,11 @@
 ---
 name: model-domain
-description: "Builds and sharpens a project's domain model while designing: challenges terms, invents edge cases, and writes GLOSSARY.md entries and ADRs as decisions settle. Use when naming or discussing domain concepts, resolving ambiguous terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. For encoding the domain in types, use principle-design-the-core."
+description: "Builds and sharpens a project's domain language while designing: challenges terms, invents edge cases, and writes GLOSSARY.md entries and ADRs as decisions settle. Use when naming domain concepts, resolving ambiguous terms, or writing a glossary entry or ADR."
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain language as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure
 

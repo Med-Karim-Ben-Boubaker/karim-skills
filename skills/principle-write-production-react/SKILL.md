@@ -90,7 +90,7 @@ React keeps a component's state while it stays at the same position with the sam
 - **Generate types from the backend schema** (OpenAPI, GraphQL). A loosely typed field (`object`, a free string id) is fixed in the schema first, as a union or an enum.
 - **The adapter maps every field by name** and parses polymorphic payloads into unions. No `a ?? b.otherId` fallbacks: a missing field is an error.
 - **Components reach the backend through the data layer:** loaders, query hooks, or a port received from context. Never a raw `fetch` or an API client imported into a component.
-- **When the app has a fake or demo adapter beside the real one,** both run the same contract tests, including failure paths and the wiring a production build uses.
+- **When the app has a fake adapter beside the real one,** both run the same contract tests, including failure paths and the wiring a production build uses. Ports, adapters and their naming: `ports-and-adapters`.
 
 ## 9. Load only what the screen needs
 

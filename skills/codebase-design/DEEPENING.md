@@ -12,17 +12,17 @@ Pure computation, in-memory state, no I/O. Always deepenable: merge the modules 
 
 ### 2. Local-substitutable
 
-Dependencies that have local test stand-ins (an in-process database such as PGLite, an in-memory filesystem). Deepenable if the stand-in exists. A stand-in that runs in memory within `tdd`'s FIRST limits serves the unit tests; one that needs a real engine or a container is a marked integration test, and the unit tests use an in-memory fake instead (`tdd`'s mocking.md). Either way the seam is internal: the stand-in is swapped in there, and the module's external interface gains nothing.
+Dependencies that have local test stand-ins (an in-process database such as PGLite, an in-memory filesystem). Deepenable if the stand-in exists. A stand-in that runs in memory within `tdd`'s FIRST limits serves the unit tests; one that needs a real engine or a container is a marked integration test, and the unit tests use an in-memory fake instead (`tdd`'s mocking.md). Either way the seam is internal: the stand-in is swapped in there, and the module's external interface gains nothing. Inside an application built with ports and adapters, this internal seam lives in the driven adapter; the application still reaches the database through a port (`ports-and-adapters`).
 
 ### 3. Remote but owned (Ports & Adapters)
 
-Your own services across a network boundary (microservices, internal APIs). Define a **port** (interface) at the seam. The deep module owns the logic; the transport is injected as an **adapter**. Tests use an in-memory adapter. Production uses an HTTP/gRPC/queue adapter.
+Your own services across a network boundary (microservices, internal APIs). Define a **port** (interface) at the seam. The deep module owns the logic; the transport is injected as an **adapter**. Tests use the port's fake adapter (`Fake` + the port). Production uses an HTTP/gRPC/queue adapter.
 
-Recommendation shape: *"Define a port at the seam, implement an HTTP adapter for production and an in-memory adapter for testing, so the logic sits in one deep module even though it's deployed across a network."*
+Recommendation shape: *"Define a port at the seam, implement an HTTP adapter for production and a fake adapter (`Fake` + the port) for testing, so the logic sits in one deep module even though it's deployed across a network."*
 
-### 4. True external (Mock)
+### 4. True external (Fake)
 
-Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module takes the external dependency as an injected port; tests provide a mock adapter.
+Third-party services (Stripe, Twilio, etc.) you don't control. The deepened module takes the external dependency as an injected port; tests use the port's fake (`ports-and-adapters`).
 
 ## Seam discipline
 

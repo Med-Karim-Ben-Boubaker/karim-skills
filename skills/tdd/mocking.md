@@ -2,7 +2,7 @@
 
 Code tests never call a model or the network. For a client you own (an LLM, an HTTP API), record real responses once and replay them; see [Recorded responses](#recorded-responses).
 
-Mock at **system boundaries** only:
+Replace dependencies at **system boundaries** only, with the port's fake where one exists (`ports-and-adapters`):
 
 - External APIs (payment, email, etc.)
 - Databases: an in-memory fake of the port; the real one only in a marked integration test

@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Shared vocabulary and tests for deep modules: depth, seam, adapter, locality, the deletion test, designing an interface twice. Use when designing or improving a module's interface, finding deepening opportunities, deciding where a seam goes, or making code more testable or AI-navigable. For types and the direction of dependencies between core and edge, use principle-design-the-core."
+description: "Shared vocabulary and tests for deep modules: depth, seam, adapter, locality, the deletion test, designing an interface twice. Use when designing or improving a module's interface, deciding where a seam goes, or making code more testable."
 ---
 
 # Codebase Design
@@ -111,5 +111,6 @@ Good interfaces make testing natural:
 ## Going deeper
 
 - **Deepening a cluster given its dependencies**, see [DEEPENING.md](DEEPENING.md): dependency categories, seam discipline, and replace-don't-layer testing.
+- **A seam at the app's edge** whose interface the consumer owns, with a fake and contract tests behind it, is a **port**: call the Skill tool with "ports-and-adapters".
 - **Giving a seam a known shape** (an adapter, a strategy, a facade): call the Skill tool with "design-patterns" for the pattern the code has earned and its simplest form.
 - **Exploring alternative interfaces**, see [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md): spin up parallel subagents to design the interface several radically different ways, then compare on depth, locality, and seam placement.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ports and Adapters"
+  short_description: "Hexagonal Architecture: ports, fakes, contract tests, layout"

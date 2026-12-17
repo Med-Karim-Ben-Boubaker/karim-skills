@@ -12,7 +12,7 @@ For the reproduce, hypothesise and instrument loop that finds a hard cause, use 
 ## Find the cause
 
 - **Name the fault before you write the fix.** Ask why until the answer is a wrong decision (**Five Whys**): a broken relation, a type that allows the bad value, an algorithm that only handles the cases its author pictured. A consequence of an earlier fault is not the answer yet.
-- **Attack the premise.** When two fixes that share one assumption fail the same check, stop fixing. Write the assumption as one sentence and test it directly, with an observation that would come out differently if it were false (**falsifiability**; watch for **confirmation bias**, **sunk cost** and **shotgun debugging**).
+- **Attack the premise.** When two fixes that share one assumption fail the same check, stop fixing. Write the assumption as one sentence and test it directly, with an observation that would come out differently if it were false (**falsifiability**; watch for **confirmation bias**, **sunk cost** and **shotgun debugging**). Look at how the failures are spread, not only how big they are: a part that always lands on the losing side points at what puts it there.
 - **Persisted state first** when something fails only after a restart: caches, config, lock files, serialised state, migrations.
 
 ## Fix the foundation
@@ -28,7 +28,7 @@ A failure surfaces as an error, with its context, and reaches the caller. Every 
 ## Close the gap
 
 - **Read your diff for tape.** A new branch that names the failing input, a fallback, a magic number, a swallowed error or a retry, with no legitimate state behind it, is duct tape. Replace it with the real fix.
-- **Add the cheapest check against the whole class**: a test, a type, a lint rule, an assertion (**mistake-proofing**). Ask why the defect was written and why nothing caught it.
+- **Add the cheapest check against the whole class**: a test, a type, a lint rule, an assertion (**mistake-proofing**). Ask why the defect was written and why nothing caught it. If finding the cause took a deep dig, add the cheap, always-on signal (a log line, a metric, an assertion) that would have shown it at first look.
 - **When the cause is out of reach** (a third-party bug, a production fire), make the workaround explicit: isolate it at the edge, link the real cause's issue, and tell the user it is a workaround.
 
 ## Example

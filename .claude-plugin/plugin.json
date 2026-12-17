@@ -43,6 +43,8 @@
     "./skills/write-for-agents",
     "./skills/codebase-design",
     "./skills/design-patterns",
+    "./skills/ports-and-adapters",
+    "./skills/principle-let-the-domain-drive-design",
     "./skills/principle-fix-root-causes",
     "./skills/principle-keep-it-simple",
     "./skills/principle-take-small-verified-steps",

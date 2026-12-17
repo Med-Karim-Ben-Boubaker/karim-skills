@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Reference for tests worth keeping: behaviour through public interfaces, FIRST (fast, isolated, repeatable, self-validating, timely), seams and the test pyramid; plus the red-green loop for bug fixes. Use when writing or reviewing any test, fixing a bug test-first, asked for TDD, or when tests are slow or flaky. For pacing multi-step work, use principle-take-small-verified-steps."
+description: "Reference for tests worth keeping: behaviour through public interfaces, FIRST, seams and the test pyramid, plus the red-green loop for bug fixes. Use when writing or reviewing any test, fixing a bug test-first, asked for TDD, or when tests are slow or flaky."
 ---
 
 # Test-Driven Development
@@ -12,6 +12,8 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and
 ## What a good test is
 
 Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+
+**The two-edit check** (Khorikov's *resistance to refactoring*). Imagine two edits. Break the behaviour (a wrong value, a skipped or doubled effect): the test must fail. Change only the internals and keep every observable result: the test must pass. Keep a test that does both; rewrite or delete the rest. Derive the expected value from the requirement, never from the code under test, and assert the error type callers branch on, not its message.
 
 See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
@@ -38,13 +40,13 @@ A test that needs the real thing (a database, the network, a browser) is an inte
 
 ## Seams: where tests go
 
-A **seam** is the place you test at: the public interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+Tests go at a module's external **seam** (`codebase-design`): its public interface, where you observe behaviour without reaching inside. Never against internals.
 
 **Test only at agreed seams.** Before writing any test, write down the seams under test. Take them from the spec or the ticket, or from the test policy the repo defines (`### Checks` in `AGENTS.md` or `CLAUDE.md`, and `CODING_STANDARDS.md`); ask the user only when none of these names them. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
 When you do ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 
-**Code tests never call a model**, the network or a GPU: use fakes, fixtures and recorded answers. A model's behaviour is measured by evals, which are not part of this loop (`principle-let-models-judge`).
+**Code tests never call a model**, the network or a GPU: use fakes, fixtures and recorded answers (`principle-let-models-judge`).
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
@@ -52,13 +54,16 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 Many small tests at the base, fewer as scope grows: the **test pyramid** (Cohn). A **deep module** keeps the base wide, since most of its behaviour is reachable at its small interface, in memory.
 
-| Size | Uses | Runs |
-|---|---|---|
-| Unit | One process, memory only | Each scenario built, and every red → green cycle |
-| Integration | This machine: a real database in a container, the file system, a local server | When a slice that touches that edge is done, and in the full suite |
-| E2E | Real services, a browser, the deployed app | Once, before the merge request into the default branch is ready |
+| Size | Uses |
+|---|---|
+| Unit | One process, memory only |
+| Integration | This machine: a real database in a container, the file system, a local server |
+| E2E | Real services, a browser, the deployed app |
 
-- Test each behaviour once, at the smallest size that reaches it. The same check repeated at every size is the **cupcake**; mostly large tests is the **ice cream cone**.
+When each size runs: `principle-take-small-verified-steps`, **Which checks to run**.
+
+- **The shape follows where the logic lives.** In a domain model the rules sit in memory, so the base is wide. In a transaction script the logic is the database calls, so integration and e2e tests are the smallest size that reaches it; active record sits between (`principle-let-the-domain-drive-design`, step 5).
+- Test each behaviour once, at the smallest size that reaches it. The same check repeated at every size is the **cupcake**; mostly large tests where the logic could be reached in memory is the **ice cream cone** (a transaction script is the exception above).
 - A larger test proves the **wiring**, not the features: the **walking skeleton** comes first, then unit tests fill it in (`principle-take-small-verified-steps`).
 - Before adding a larger test, say what it is for, and move it down a size when a smaller one reaches the same behaviour. An API tested as a product (the status code of each failure, auth, the error text) is a **service test**: unit size when its seam runs in memory, integration size otherwise.
 

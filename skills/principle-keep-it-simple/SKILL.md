@@ -36,15 +36,18 @@ What survives gets **the simplest thing that could possibly work** that still me
 - **Locality.** What changes together lives together. Each piece of knowledge has one source of truth (**DRY** is about knowledge, not identical lines).
 - **Consistency.** Do things the way the codebase already does them. A second way to do the same thing is complexity.
 - **Smallest state scope.** Pure functions over mutation, locals over fields, derived values over copies kept in sync.
+- **The 30-second test.** A new reader answers "where does X come from?" and "what can change X?" in 30 seconds. If not, cut a layer or cut state.
 
 ## Land the change as if designed for it
 
-- **Redesign, then deliver.** Ask: if this requirement had existed on day one, what would the code look like? Move there in small verified steps. Often the right shape is smaller than the current one.
-- **One path.** When you replace an internal API, migrate every caller and delete the old one in the same change. Callers you control need no shims, aliases, flags or deprecation periods.
+- **Redesign, then deliver.** Ask: if this requirement had existed on day one, what would the code look like? Move there in small verified steps, carrying the change through every reference: types, docs, examples, the glossary. Often the right shape is smaller than the current one.
+- **One path.** When you replace an internal API, migrate every caller and delete the old one in the same change. Callers you control need no shims, aliases, flags or deprecation periods. Update the tests to assert the new contract and delete the ones that only pinned the old implementation.
 - **Expand, migrate, contract** across a deploy boundary (public APIs, stored data, wire formats): add the new form, move readers and writers, then remove the old form. The removal is part of the task.
 - **Boy Scout Rule, scoped.** Tidy the lines the task already changes; anything further goes under **Noticed, not done**.
 
 ## What stays
+
+**The user comes first.** When what is easier to build and what is better for the person using it pull apart, choose the person: three finished features beat ten rough ones, down to the transitions, the empty and error states, and the feedback. The user is whoever consumes the work: the end user of a screen, the developer who imports a library, the next maintainer.
 
 Simplicity cuts scope, not quality. Whatever survives the need test gets finished: tests, error handling at the edges, security and data integrity are part of the feature. **Essential complexity**, the part the problem demands, stays; **accidental complexity** goes.
 
@@ -64,4 +67,4 @@ Cut
   review       `run` followed by `check` composes it
 ```
 
-**Terms:** KISS, YAGNI, essential vs accidental complexity, simplest thing that could possibly work, Rule of Three, Speculative Generality, gold plating, scope creep, change amplification, cognitive load, unknown unknowns, Four Rules of Simple Design, ubiquitous language, DRY, Common Closure Principle, principle of least astonishment, strategic vs tactical programming, tactical tornado, parallel change, expand–migrate–contract, strangler fig, Boy Scout Rule, Shotgun Surgery, Divergent Change.
+**Terms:** KISS, YAGNI, essential vs accidental complexity, simplest thing that could possibly work, Rule of Three, Speculative Generality, gold plating, scope creep, change amplification, cognitive load, unknown unknowns, Four Rules of Simple Design, DRY, Common Closure Principle, principle of least astonishment, reader load, strategic vs tactical programming, tactical tornado, parallel change, expand–migrate–contract, strangler fig, Boy Scout Rule, Shotgun Surgery, Divergent Change.

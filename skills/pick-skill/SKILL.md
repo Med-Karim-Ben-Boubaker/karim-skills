@@ -56,6 +56,7 @@ Two references that run *beneath* the other skills, each the single source of tr
 
 - **`/model-domain`**: sharpen the project's *domain* language: challenge a fuzzy term, resolve an overloaded word ("account" doing three jobs), record a hard-to-reverse decision as an ADR. It's the active discipline `/consult` drives to keep `GLOSSARY.md` a clean glossary.
 - **`/codebase-design`** is the deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for designing a module's *shape*: a lot of behaviour behind a small interface at a clean seam. `/tdd` speaks it.
+- **`/principle-let-the-domain-drive-design`** decides how much design a part deserves before you design it: core subdomains get a domain model behind ports, supporting ones a script or active record. It also draws module and service boundaries and how teams' systems integrate. **`/ports-and-adapters`** is the architecture for the parts that earn it: ports the consumer owns, a fake and a contract suite per port, so two people build both sides at once.
 
 ## Phase boundaries
 

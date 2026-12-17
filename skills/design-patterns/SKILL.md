@@ -46,8 +46,16 @@ Find the signal below, then read that pattern's file for its roles, a sketch, it
 | Speculative Generality | none: a pattern with one variant is speculative; inline it |
 | Data Clumps, Primitive Obsession | none: a small type, not a pattern |
 
+## Beyond the classic 22
+
+| The code shows | Look at |
+|---|---|
+| Business rules importing a database driver, HTTP client or SDK; tests that need the real service | `ports-and-adapters` (Hexagonal Architecture) |
+| A module whose design effort doesn't match how much the business depends on it; a service boundary drawn per entity | `principle-let-the-domain-drive-design` |
+| A foreign model leaking into yours | Anticorruption layer (`principle-let-the-domain-drive-design`) |
+
 ## When not to
 
-- **One variant.** A Strategy with one strategy, a Factory for one class, an interface with one implementation: delete it until a second appears.
+- **One variant.** A Strategy with one strategy, a Factory for one class, an interface with one implementation: delete it until a second appears (a fake a test needs today counts: `ports-and-adapters` rule 10).
 - **Named for the pattern.** `OrderStrategyFactory` names the mechanism, not the domain; name it for what it does.
 - **The language already has it.** Iterators, decorators, first-class functions, modules and `copy` cover several patterns without any classes.

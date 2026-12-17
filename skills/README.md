@@ -65,6 +65,7 @@ Called by name, or picked by the agent when the task matches.
 - **[write-for-agents](./write-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 - **[design-patterns](./design-patterns/SKILL.md)**: The 22 classic design patterns as a lookup from a signal in the code to the pattern it earns, simplest form first (a function, dict, generator or module before a class hierarchy).
 - **[codebase-design](./codebase-design/SKILL.md)**: Shared discipline and vocabulary for designing deep modules: small interfaces, clean seams, testable through the interface.
+- **[ports-and-adapters](./ports-and-adapters/SKILL.md)**: Hexagonal Architecture for building parts independently: consumer-owned ports in domain words, a fake and one contract test suite per port, a composition root, the folder layout for a Python backend and a React frontend, and the order to build a feature in.
 
 ## Principles
 
@@ -75,6 +76,7 @@ Rules of judgement the agent applies while it works, one question each. The core
 | [`keep-it-simple`](principle-keep-it-simple/SKILL.md) | Is this the least code that does the job, obvious to read, and shaped as if designed for the requirement? |
 | [`fix-root-causes`](principle-fix-root-causes/SKILL.md) | Where did it first go wrong, and does the fix cover the whole class? |
 | [`take-small-verified-steps`](principle-take-small-verified-steps/SKILL.md) | What did I run, what did I see, and which checks does this change need? |
+| [`let-the-domain-drive-design`](principle-let-the-domain-drive-design/SKILL.md) | Which subdomain is this (core, supporting, generic), and does its boundary, integration, logic pattern and testing match? |
 | [`design-the-core`](principle-design-the-core/SKILL.md) | Do the types forbid wrong states, and does I/O stay at a thin edge? |
 | [`design-for-operations`](principle-design-for-operations/SKILL.md) | Will it run, crash, rerun, configure and deploy the same way everywhere? |
 | [`test-what-breaks`](principle-test-what-breaks/SKILL.md) | What breaks it (limits, bad input, faults), which stage catches each, and which check keeps catching it? |

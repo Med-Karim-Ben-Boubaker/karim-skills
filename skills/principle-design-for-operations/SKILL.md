@@ -15,7 +15,7 @@ Software runs many times, in many places, and stops at bad moments. Design it so
 - **Converge from current state** (**reconciliation**). Read what exists, compare it with the goal, apply the difference.
 - **Atomic steps.** Group related writes in a transaction; write to a temp path and rename it into place. Anything a run leaves behind (a lock, a temp file, a claimed job) carries what the next run needs to recognise it as stale.
 - **At-least-once delivery plus an idempotent consumer** gives effectively-once processing. Use the **transactional outbox** when a database write and a message must both happen.
-- **Separate before serialising.** Give each writer its own file, key, partition or table, and merge at read time (**single-writer principle**). When one invariant truly spans shared state, serialise it: a transaction, **optimistic concurrency**, or a lock with a **fencing token**.
+- **Separate before serialising.** Give each writer its own file, key, partition or table, and merge at read time (**single-writer principle**). When one invariant truly spans shared state, serialise it: a transaction, **optimistic concurrency**, or a lock with a **fencing token**. Instructions are not concurrency control: agents or workers told to take turns on one file will collide; give each its own file, branch or worktree.
 - **Bound every wait.** A timeout on every remote call. Retry only transient errors on idempotent operations, a fixed number of times with **exponential backoff and jitter**; after the last attempt, raise.
 
 **The test:** kill it at each step and run it again; run two copies at once; make each dependency fail. The end state is the same, and every failure surfaces as an error.
