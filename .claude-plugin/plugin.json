@@ -34,6 +34,7 @@
     "./skills/write-questionnaire",
     "./skills/wait-what",
     "./skills/deepen-task",
+    "./skills/sharpen-prompt",
     "./skills/write-for-agents",
     "./skills/codebase-design",
     "./skills/design-patterns",

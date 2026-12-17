@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sharpen Prompt"
+  short_description: "Rewrite a prompt to ask for what the best professional would do"
