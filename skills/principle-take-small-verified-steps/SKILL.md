@@ -1,6 +1,6 @@
 ---
 name: principle-take-small-verified-steps
-description: "Advances work in small steps, each proven on the real artifact with the narrowest check that can go red; runs the full suite once before a merge into the default branch; backs every number with a measurement. Use when planning or executing multi-step work, choosing which tests to run, optimising or benchmarking, and before declaring any task done."
+description: "Advances work in small steps, each proven on the real artifact with the narrowest check that can go red; runs the full suite once before merging to the default branch; backs every number with a measurement. Use when planning or doing multi-step work, choosing tests, benchmarking, and before declaring a task done."
 ---
 
 # Small Verified Steps

@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: "Files and moves issues on the repo's tracker (GitLab, GitHub or local files): one kind (bug, feature, chore) and one stage each, a title, the kind's template, and what each later stage needs. Use when filing, relabelling, moving or closing an issue, when work should be recorded instead of done now, or to split big work into child tickets."
+description: "Files and moves issues on the repo's tracker (GitLab, GitHub or local files): one kind and one stage each, a title and the kind's template. Use when filing, relabelling, moving or closing an issue, recording work for later, or splitting big work into child tickets."
 ---
 
 # Write Issue

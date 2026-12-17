@@ -49,6 +49,7 @@ Called by name, by you, an agent, a worker or another skill.
 - **[write-questionnaire](./write-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can (filled in async, or together over a meeting).
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
 - **[deepen-task](./deepen-task/SKILL.md)**: Do a task the way the best professional in its field would: name their raw material, instruments and outside judge, rewrite the task to ask for them, then carry it out until the judge has run.
+- **[make-video](./make-video/SKILL.md)**: Make a narrated explainer video (MP4) that teaches a concept, a book, a codebase or a change: motion graphics in a dark-whiteboard design system, one natural teacher voice (OpenRouter TTS), rendered with HyperFrames and checked by a one-pass Haiku QC panel.
 
 ### References and steps
 

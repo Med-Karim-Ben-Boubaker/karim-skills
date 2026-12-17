@@ -1,6 +1,6 @@
 ---
 name: diagnose-bug
-description: "Diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on the bug, minimise the repro, rank falsifiable hypotheses, instrument, then fix behind a regression test. Use when the user says 'diagnose' or 'debug this', or reports something broken, throwing, failing or newly slow. For judging where the fix belongs, use principle-fix-root-causes."
+description: "Diagnosis loop for hard bugs and performance regressions: a feedback loop that goes red, minimise, rank hypotheses, instrument, fix behind a regression test. Use when the user says 'diagnose' or 'debug this', or reports something broken, throwing, failing or newly slow."
 ---
 
 # Diagnosing Bugs

@@ -1,6 +1,6 @@
 ---
 name: principle-let-models-judge
-description: "Splits LLM work from code: the model judges fuzzy input, code checks the answer's structure; prompts teach the class, never the case; a wrong model answer is fixed with prompt, more reasoning or another model, not like a code bug; evals run rarely. Use for any AI engineering work: code that calls an LLM, prompts, agents, tools, model choice, evals."
+description: "Splits LLM work from code: the model judges fuzzy input, code checks structure; prompts teach the class; a wrong answer is fixed with prompt, reasoning or another model, not like a code bug. Use for any AI engineering work: code that calls an LLM, prompts, agents, tools, model choice, evals."
 ---
 
 # Let Models Judge
