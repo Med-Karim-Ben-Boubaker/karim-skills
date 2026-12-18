@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by 0025
 ---
 
 # A prompt-only sibling of deepen-task
