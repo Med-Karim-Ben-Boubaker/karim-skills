@@ -41,6 +41,7 @@
     "./skills/recall",
     "./skills/how",
     "./skills/teach",
+    "./skills/read-book",
     "./skills/write-for-agents",
     "./skills/codebase-design",
     "./skills/design-patterns",

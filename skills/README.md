@@ -56,6 +56,7 @@ Called by name, by you, an agent, a worker or another skill.
 - **[in-your-own-words](./in-your-own-words/SKILL.md)**: Check the agent understood you: it restates your goals and the problem you are solving, so you can correct a misread before it builds.
 - **[how](./how/SKILL.md)**: How does this part of the codebase work: a read-only subagent writes an architecture explanation for an engineer new to the area, cited with `file:line`.
 - **[teach](./teach/SKILL.md)**: Understand a subsystem or change for real: `how` for how it works, the commit and review history for why, blended into one plain explanation at your pace, built up one diagram at a time.
+- **[read-book](./read-book/SKILL.md)**: Read a technical book for your goal: it asks what you want from the book and what you already know, sorts chapters into read, skim and skip, and writes the core ideas, patterns, advice and philosophy as flowing prose notes with page references, the passages to read yourself and recall questions.
 - **[make-video](./make-video/SKILL.md)**: Make a narrated explainer video (MP4) that teaches a concept, a book, a codebase or a change: motion graphics in a dark-whiteboard design system, one natural teacher voice (OpenRouter TTS), rendered with HyperFrames and checked by a one-pass Haiku QC panel.
 
 ### References and steps

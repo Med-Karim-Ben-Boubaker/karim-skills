@@ -1,0 +1,3 @@
+interface:
+  display_name: "Read Book"
+  short_description: "Get a book's core ideas for your goal, as prose notes with pages"
